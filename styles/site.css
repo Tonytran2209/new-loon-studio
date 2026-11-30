@@ -289,3 +289,6 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 
 /* Perspective visual and a separate logo-led studio statement. */
 .studio-about-vision .studio-about-light-loop{aspect-ratio:1;max-width:560px;justify-self:end}.studio-about-story-symbol{max-width:600px;margin:0 auto 16px;isolation:isolate}.studio-about-story-symbol iframe{inset:16%;width:68%;height:68%;z-index:1}.studio-about-sand-ring{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}.studio-about-story .studio-about-statement{margin-bottom:0}.studio-about-story .studio-about-context{font-size:1rem;line-height:1.6;max-width:630px;margin:0 auto;text-align:center}@media(max-width:767px){.studio-about-vision .studio-about-light-loop{max-width:none}.studio-about-story-symbol{max-width:400px;margin-bottom:0}}
+
+/* Expand the orbital field while preserving the logo's visual size. */
+.studio-about-story-symbol{max-width:760px}.studio-about-story-symbol iframe{inset:23%;width:54%;height:54%}@media(max-width:767px){.studio-about-story-symbol{max-width:480px}.studio-about-story-symbol iframe{inset:18%;width:64%;height:64%}}
