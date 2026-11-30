@@ -163,7 +163,7 @@ if (gl) {
   addEventListener('message', event => { if(event.source !== parent || event.data?.type !== 'loon-about-fluid') return; active=!!event.data.active; cancelAnimationFrame(raf); raf=0; if(active && !reduce) raf=requestAnimationFrame(frame); });
   function frame(ms) {
     if(!active || document.hidden) { raf=0; return; }
-    const t = ms / 1000;
+    const t = ms / 1000 * 1.6;
     gl.uniform2f(U('R'), cv.width, cv.height);
     gl.uniform1f(U('T'), reduce ? 3 : t);
     gl.drawArrays(gl.TRIANGLES, 0, 3);
