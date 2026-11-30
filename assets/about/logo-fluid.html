@@ -9,7 +9,7 @@
   html,body { margin:0; height:100%; background:transparent; overflow:hidden; touch-action:pan-y; }
   /* the logo box keeps the video's 702×720 frame; the logo path masks everything inside it */
   #logo { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%);
-          width:min(86vw, 82vh); aspect-ratio:702 / 720; cursor:crosshair; }
+          width:min(86vw, 82vh); aspect-ratio:702 / 720; cursor:default; }
   #logo > * { position:absolute; }
   /* coarse fluid grid, upscaled + GPU-blurred into soft light; oversized so the blur has no faded border */
   canvas { inset:-6%; width:112%; height:112%; filter:blur(14px) saturate(1.15); }
