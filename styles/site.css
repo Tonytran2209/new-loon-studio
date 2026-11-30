@@ -304,3 +304,6 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 
 /* Leadership portraits: deep royal-blue shadows and icy-blue highlights. */
 .studio-portrait-filter{position:absolute;overflow:hidden;pointer-events:none}.studio-about-person .studio-study-visual{position:relative;isolation:isolate;background:#d2ecff}.studio-about-person .studio-study-visual img{filter:url(#studio-portrait-duotone)}.studio-about-person .studio-study-visual::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(135deg,#102ec7 0%,#3486f4 42%,#7ce5ef 72%,#c3c7ff 100%);mix-blend-mode:soft-light;opacity:.6}.studio-about-person:nth-child(2) .studio-study-visual::after{background:linear-gradient(145deg,#283bdd 0%,#61cdeb 48%,#2972ec 76%,#a8c9ff 100%)}
+
+/* A restrained cool tint keeps portrait contrast close to the originals. */
+.studio-about-person .studio-study-visual::after{opacity:.18}
