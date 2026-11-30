@@ -1,0 +1,2 @@
+/* Pause the isolated fluid simulation whenever it is off screen. */
+(()=>{const frame=document.querySelector('[data-about-fluid]');if(!frame)return;let visible=true;function sync(){frame.contentWindow?.postMessage({type:'loon-about-fluid',active:visible&&!document.hidden},'*')}frame.addEventListener('load',sync);if('IntersectionObserver'in window)new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{rootMargin:'80px'}).observe(frame);document.addEventListener('visibilitychange',sync)})();

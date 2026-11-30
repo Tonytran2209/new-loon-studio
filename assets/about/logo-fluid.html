@@ -1,0 +1,300 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Logo Fluid</title>
+<style>
+  /* transparent page: drop the logo onto any background */
+  html,body { margin:0; height:100%; background:transparent; overflow:hidden; touch-action:pan-y; }
+  /* the logo box keeps the video's 702×720 frame; the logo path masks everything inside it */
+  #logo { position:fixed; left:50%; top:50%; transform:translate(-50%,-50%);
+          width:min(86vw, 82vh); aspect-ratio:702 / 720; cursor:crosshair; }
+  #logo > * { position:absolute; }
+  /* coarse fluid grid, upscaled + GPU-blurred into soft light; oversized so the blur has no faded border */
+  canvas { inset:-6%; width:112%; height:112%; filter:blur(14px) saturate(1.15); }
+  #grain { inset:0; width:100%; height:100%; pointer-events:none; opacity:.14; mix-blend-mode:overlay; }
+  #gloss { inset:0; width:100%; height:100%; pointer-events:none; overflow:visible; }
+</style>
+</head>
+<body>
+<div id="logo" role="img" aria-label="Loon symbol with flowing luminous blue gradients">
+  <canvas id="c"></canvas>
+  <div id="grain"></div>
+  <!-- glossy edges + a highlight that follows the cursor, so the flat fluid still reads as a 3D ribbon -->
+  <svg id="gloss" viewBox="0 0 702 720" preserveAspectRatio="none">
+    <defs>
+      <filter id="soft" x="-10%" y="-10%" width="120%" height="120%"><feGaussianBlur stdDeviation="6"/></filter>
+      <filter id="softer" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="22"/></filter>
+      <radialGradient id="spec"><stop offset="0" stop-color="#fff" stop-opacity=".75"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></radialGradient>
+    </defs>
+    <path id="shade" class="logo-path" fill="none" stroke="#0838b8" stroke-opacity=".35" stroke-width="30" filter="url(#soft)"/>
+    <path class="logo-path" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="5" filter="url(#soft)"/>
+    <ellipse id="hl" cx="260" cy="230" rx="170" ry="120" fill="url(#spec)" filter="url(#softer)" style="mix-blend-mode:screen"/>
+  </svg>
+</div>
+<script>
+// logo outline, traced from the source video (702×720 frame)
+const LOGO_PATH = 'M320.7 85.7L286.5 91.5L249.8 102.8L241.0 106.5L210.0 122.4L190.3 135.3L170.7 150.8L165.0 156.1L144.1 177.3L132.6 191.1L118.5 211.3L103.9 236.3L98.9 246.6L93.1 261.8L83.1 291.9L77.4 322.4L75.1 342.1L75.2 375.8L77.7 397.3L85.1 431.9L90.9 450.1L96.9 465.3L100.8 473.7L105.6 481.3L108.0 483.7L112.5 486.1L119.0 488.0L126.1 488.9L155.9 488.9L168.2 487.2L181.8 486.8L199.3 484.3L209.4 482.3L212.4 481.1L215.0 479.3L217.7 475.4L218.1 470.7L214.5 456.5L207.1 434.1L201.7 407.3L199.2 389.8L199.2 330.2L201.7 310.7L206.7 285.7L214.9 259.8L226.4 233.4L243.3 207.2L259.8 187.2L272.0 175.2L281.7 167.5L294.6 158.5L309.3 149.6L334.5 140.1L354.5 135.5L383.5 133.5L403.8 135.2L420.2 138.8L437.6 144.3L462.1 158.2L473.2 166.8L480.1 173.1L489.2 182.8L502.6 201.2L506.6 207.4L512.4 219.0L520.8 244.0L524.8 266.2L524.9 307.9L520.9 329.9L515.1 348.1L509.0 363.5L504.7 372.3L496.3 385.7L490.3 393.8L483.6 404.3L469.4 421.6L440.1 450.7L418.7 468.3L387.6 489.6L370.8 499.5L342.2 514.3L338.8 517.6L337.7 520.5L337.5 523.7L338.3 527.0L340.8 531.4L355.8 546.7L374.3 561.5L396.1 576.7L406.4 582.2L434.3 595.8L454.4 602.2L458.0 602.6L463.6 601.7L470.7 599.0L484.4 592.5L505.9 578.6L531.9 556.7L553.1 534.4L559.3 527.2L577.7 502.1L594.0 471.5L602.4 453.0L607.8 437.4L613.3 418.4L618.6 389.6L621.0 366.0L620.9 350.1L619.2 337.8L618.6 324.4L614.3 300.7L608.9 278.1L603.1 259.9L594.7 239.4L587.6 225.9L568.7 196.2L548.8 172.0L532.7 155.8L527.2 150.7L501.3 130.6L490.9 124.6L478.3 116.3L465.0 109.6L446.6 102.5L418.2 93.1L400.1 88.9L385.6 87.4L373.8 85.2L330.0 85.0ZM364.8 203.8L349.9 207.6L337.7 213.3L320.9 224.6L309.0 236.1L300.5 247.1L292.3 258.7L288.5 265.0L282.2 278.4L273.6 304.2L269.5 324.5L267.1 344.1L267.1 369.9L269.4 387.6L271.4 399.6L274.7 414.3L281.5 435.7L286.2 447.0L287.9 449.8L291.6 453.3L295.9 455.3L302.3 455.1L309.4 453.1L340.1 437.6L371.3 417.6L388.7 404.0L405.8 389.0L412.2 382.5L427.2 364.1L438.7 347.8L446.4 333.0L452.8 316.1L456.9 293.9L456.9 278.1L455.0 265.8L453.0 258.5L446.0 242.4L443.1 237.6L435.3 227.0L430.4 221.8L421.8 215.3L412.6 209.7L406.2 207.1L389.7 203.3L372.0 203.0ZM248.7 545.7L211.3 552.3L186.7 555.7L178.5 557.5L174.9 559.8L174.0 562.4L174.1 563.9L176.1 568.6L179.9 572.8L192.5 582.7L211.5 594.6L237.1 607.6L244.0 610.5L278.6 621.8L300.7 626.3L324.0 628.9L329.7 628.4L334.1 626.2L335.0 625.1L335.2 622.4L334.0 619.5L331.7 616.8L323.9 609.0L298.1 586.5L264.7 550.2L260.5 547.0L257.4 545.8L253.9 545.3Z';
+
+// ---- tweakables ----
+const CELL = 8;               // fluid cell size (CSS px); blurred afterwards, so it never looks blocky
+const EMITTERS = 6;           // ambient sources that keep the fluid flowing
+const MOUSE_FORCE = 0.4;      // how hard the cursor pushes the fluid
+const MOUSE_RADIUS = 60;      // px
+const SPEED = 0.55;           // global time scale of the flow (lower = slower, heavier)
+const VISCOSITY = 2.2;        // thick liquid: high viscosity smooths flow into broad, coherent sweeps
+const DYE_FADE = 0.994;       // per frame; liquid lingers instead of vanishing like smoke
+const VEL_FADE = 0.985;       // flow settles quickly after a push
+const IDLE_FLOW = 0.008;      // strength of the slow currents that move the liquid when nobody interacts
+const IDLE_DELAY = 1.2;       // s without pointer movement before the currents ramp up
+const VORTICITY = 0.04;       // a little curl only; high values look like smoke
+const SEEDS = 6;              // liquid pools already on screen at load
+// colour ramp sampled from the reference: misty lavender-white → ice → aqua → sky blue → royal → deep blue
+const RAMP = [[222,226,251],[196,224,250],[120,226,242],[56,170,240],[22,104,236],[8,62,214]];
+const LAVENDER = [200,188,246];   // tint that drifts through the light areas
+
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+let img, W, H, nx, ny, SZ, u, v, u0, v0, p, div, dens, tmp, curl;
+const IX = (i, j) => i + (nx + 2) * j;
+
+const box = document.getElementById('logo');
+function resize() {
+  W = Math.max(1,box.clientWidth); H = Math.max(1,box.clientHeight);
+  nx = Math.ceil(W / CELL); ny = Math.ceil(H / CELL); SZ = (nx + 2) * (ny + 2);
+  cv.width = nx; cv.height = ny; img = ctx.createImageData(nx, ny);
+  [u, v, u0, v0, p, div, dens, tmp, curl] = Array.from({ length: 9 }, () => new Float32Array(SZ));
+}
+addEventListener('resize', resize); resize();
+
+// ---------- stable-fluids solver (Jos Stam), velocities in cells/frame ----------
+function setBnd(b, x) {
+  for (let i = 1; i <= nx; i++) {
+    x[IX(i, 0)] = b === 2 ? -x[IX(i, 1)] : x[IX(i, 1)];
+    x[IX(i, ny + 1)] = b === 2 ? -x[IX(i, ny)] : x[IX(i, ny)];
+  }
+  for (let j = 1; j <= ny; j++) {
+    x[IX(0, j)] = b === 1 ? -x[IX(1, j)] : x[IX(1, j)];
+    x[IX(nx + 1, j)] = b === 1 ? -x[IX(nx, j)] : x[IX(nx, j)];
+  }
+}
+function advect(b, d, d0, uu, vv) {
+  for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+    const k = IX(i, j);
+    let x = i - uu[k], y = j - vv[k];
+    x = x < 0.5 ? 0.5 : x > nx + 0.5 ? nx + 0.5 : x;
+    y = y < 0.5 ? 0.5 : y > ny + 0.5 ? ny + 0.5 : y;
+    const i0 = x | 0, j0 = y | 0, s1 = x - i0, t1 = y - j0, s0 = 1 - s1, t0 = 1 - t1;
+    d[k] = s0 * (t0 * d0[IX(i0, j0)] + t1 * d0[IX(i0, j0 + 1)]) + s1 * (t0 * d0[IX(i0 + 1, j0)] + t1 * d0[IX(i0 + 1, j0 + 1)]);
+  }
+  setBnd(b, d);
+}
+function project() {
+  for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+    const k = IX(i, j);
+    div[k] = -0.5 * (u[k + 1] - u[k - 1] + v[k + nx + 2] - v[k - nx - 2]);
+    p[k] = 0;
+  }
+  setBnd(0, div); setBnd(0, p);
+  for (let it = 0; it < 20; it++) {
+    for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+      const k = IX(i, j);
+      p[k] = (div[k] + p[k - 1] + p[k + 1] + p[k - nx - 2] + p[k + nx + 2]) / 4;
+    }
+    setBnd(0, p);
+  }
+  for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+    const k = IX(i, j);
+    u[k] -= 0.5 * (p[k + 1] - p[k - 1]);
+    v[k] -= 0.5 * (p[k + nx + 2] - p[k - nx - 2]);
+  }
+  setBnd(1, u); setBnd(2, v);
+}
+function vorticity() {
+  for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+    const k = IX(i, j);
+    curl[k] = 0.5 * (v[k + 1] - v[k - 1] - u[k + nx + 2] + u[k - nx - 2]);
+  }
+  for (let j = 2; j < ny; j++) for (let i = 2; i < nx; i++) {
+    const k = IX(i, j);
+    let gx = 0.5 * (Math.abs(curl[k + 1]) - Math.abs(curl[k - 1]));
+    let gy = 0.5 * (Math.abs(curl[k + nx + 2]) - Math.abs(curl[k - nx - 2]));
+    const len = Math.hypot(gx, gy) + 1e-5; gx /= len; gy /= len;
+    u[k] += VORTICITY * gy * curl[k];
+    v[k] -= VORTICITY * gx * curl[k];
+  }
+}
+function diffuse(b, x, x0, a) {
+  x0.set(x);
+  for (let it = 0; it < 6; it++) {
+    for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+      const k = IX(i, j);
+      x[k] = (x0[k] + a * (x[k - 1] + x[k + 1] + x[k - nx - 2] + x[k + nx + 2])) / (1 + 4 * a);
+    }
+    setBnd(b, x);
+  }
+}
+function step() {
+  vorticity();
+  diffuse(1, u, u0, VISCOSITY); diffuse(2, v, v0, VISCOSITY);
+  project();
+  for (let k = 0; k < SZ; k++) { u0[k] = u[k] * SPEED; v0[k] = v[k] * SPEED; }
+  { const su = u0.slice(), sv = v0.slice(); u0.set(u); v0.set(v); advect(1, u, u0, su, sv); advect(2, v, v0, su, sv); }
+  project();
+  // dye channels ride the velocity field (u0/v0/div are free scratch buffers at this point)
+  for (let k = 0; k < SZ; k++) { curl[k] = u[k] * SPEED; p[k] = v[k] * SPEED; }   // scaled velocity (scratch)
+  tmp.set(dens); advect(0, dens, tmp, curl, p);
+  for (let k = 0; k < SZ; k++) {
+    u[k] *= VEL_FADE; v[k] *= VEL_FADE;
+    dens[k] *= DYE_FADE;
+  }
+}
+// gaussian splat of force + dye at pixel (x,y)
+function splat(x, y, fx, fy, amount, radiusPx) {
+  const ci = x / CELL + 1, cj = y / CELL + 1, r = radiusPx / CELL, R = Math.ceil(r * 2.5);
+  for (let j = Math.max(1, (cj - R) | 0); j <= Math.min(ny, (cj + R) | 0); j++)
+    for (let i = Math.max(1, (ci - R) | 0); i <= Math.min(nx, (ci + R) | 0); i++) {
+      const g = Math.exp(-((i - ci) ** 2 + (j - cj) ** 2) / (r * r)), k = IX(i, j);
+      u[k] += fx * g; v[k] += fy * g;
+      const a = amount * g;
+      dens[k] += a;
+    }
+}
+
+// ---------- colour ----------
+const mix = (a, b, t) => a + (b - a) * t;
+function ramp(t) {
+  t = Math.max(0, Math.min(0.9999, t)) * (RAMP.length - 1);
+  const i = t | 0, f = t - i, a = RAMP[i], b = RAMP[i + 1];
+  return [mix(a[0], b[0], f), mix(a[1], b[1], f), mix(a[2], b[2], f)];
+}
+
+// ---------- input ----------
+let mouse = null, prevMouse = null;
+// canvas is oversized by 12% (inset:-6%) so the blur has no soft border; map screen → simulation px
+let lastInput = -1e9;
+let hlX = 260, hlY = 230;   // highlight position in the 702×720 frame
+addEventListener('pointermove', e => {
+  lastInput = performance.now() / 1000;
+  const r = box.getBoundingClientRect(), bx = e.clientX - r.left, by = e.clientY - r.top;
+  mouse = { x: (bx + 0.06 * W) / 1.12, y: (by + 0.06 * H) / 1.12 };   // canvas is 112% of the box, offset −6%
+  hlX = bx / r.width * 702; hlY = by / r.height * 720;
+});
+addEventListener('pointerleave', () => { mouse = prevMouse = null; });
+
+// ambient emitters: wander on slow lissajous paths, pushing dye along their direction of travel
+const emitters = Array.from({ length: EMITTERS }, (_, i) => ({
+  ph: Math.random() * 6.28, fx: 0.05 + Math.random() * 0.05, fy: 0.04 + Math.random() * 0.05,
+  cx: 0.1 + 0.8 * Math.random(), cy: 0.15 + 0.7 * Math.random(),
+}));
+const ePos = (e, t) => [W * (e.cx + 0.22 * Math.sin(t * e.fx * 6.28 + e.ph)), H * (e.cy + 0.22 * Math.cos(t * e.fy * 6.28 + e.ph * 1.7))];
+
+let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+let active=true,lastFrame=0;
+addEventListener('message',e=>{if(e.source!==parent||e.data?.type!=='loon-about-fluid')return;const was=active;active=!!e.data.active;if(active&&!was)requestAnimationFrame(frame)});
+matchMedia('(prefers-reduced-motion: reduce)').addEventListener('change',e=>{reduce=e.matches;if(!reduce&&active)requestAnimationFrame(frame)});
+// large, slowly morphing sine currents: sweep the liquid in broad S-curves (projection keeps them fluid)
+function currents(time, idle) {
+  const a = IDLE_FLOW * idle, t1 = time * 0.11, t2 = time * 0.07;
+  for (let j = 1; j <= ny; j++) {
+    const y = j / ny, sy = Math.sin(y * 4.2 + t1), cy = Math.cos(y * 2.6 - t2);
+    for (let i = 1; i <= nx; i++) {
+      const x = i / nx, k = IX(i, j);
+      u[k] += a * (sy + 0.6 * Math.sin(x * 3.1 - t2 * 1.3));
+      v[k] += a * (Math.cos(x * 3.7 - t1) * 0.9 + 0.5 * cy);
+    }
+  }
+}
+function frame(ms) {
+  if(!active)return;
+  if(ms-lastFrame<32){requestAnimationFrame(frame);return}lastFrame=ms;
+  const time = ms / 1000;
+  // 0 while the user is interacting, eases to 1 once idle: ambient motion steps back when the cursor takes over
+  const idle = reduce ? 0 : Math.min(1, Math.max(0, (time - lastInput - IDLE_DELAY) / 2));
+  if (idle > 0) currents(time, idle);
+  const et = reduce ? 0 : time;
+  for (const e of emitters) {
+    const [x, y] = ePos(e, et), [x2, y2] = ePos(e, et + 0.1);
+    // emitter velocity in cells/frame; a small per-frame nudge settles the nearby liquid at roughly that speed
+    // (a big nudge accumulates every frame and turns into chaotic jets)
+    const k = 0.015 * (1 + idle) / (0.1 * 60 * CELL);
+    splat(x, y, (x2 - x) * k, (y2 - y) * k, 0.028, 90);
+  }
+  if (mouse && prevMouse) {
+    const dx = mouse.x - prevMouse.x, dy = mouse.y - prevMouse.y, sp = Math.hypot(dx, dy);
+    if (sp > 0.5) {
+      // splat along the segment so fast strokes stay continuous
+      const n = Math.min(8, Math.ceil(sp / (MOUSE_RADIUS * 0.5)));
+      const f = Math.min(1.6, sp / CELL * MOUSE_FORCE) / sp;
+      for (let s = 1; s <= n; s++) {
+        const x = prevMouse.x + dx * s / n, y = prevMouse.y + dy * s / n;
+        splat(x, y, dx * f, dy * f, Math.min(0.6, 0.1 + sp * 0.014) / n, MOUSE_RADIUS);
+      }
+    }
+  }
+  if (mouse) prevMouse = { ...mouse };
+  step();
+  render(time);
+  moveHighlight(time);
+  if(!reduce)requestAnimationFrame(frame);
+}
+
+// density → colour ramp; where the density changes fast (the fluid's edge) a white rim lights up,
+// like the glowing seam in the reference image
+function render(time) {
+  const data = img.data;
+  for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
+    const k = IX(i, j);
+    // contrast curve: a clear sweep between the deep-blue body and the light mist, as in the reference
+    const d = dens[k], c = Math.min(1, Math.max(0, (d - 0.25) / 1.1)), t = c * c * (3 - 2 * c);
+    // edge strength over a 2-cell span (wide enough to survive the blur), strongest on the light side of the edge
+    const i2 = Math.min(nx, i + 2), i0 = Math.max(1, i - 2), j2 = Math.min(ny, j + 2), j0 = Math.max(1, j - 2);
+    const gx = dens[IX(i2, j)] - dens[IX(i0, j)], gy = dens[IX(i, j2)] - dens[IX(i, j0)];
+    const rim = Math.min(1, Math.hypot(gx, gy) * 1.4) * (1 - t * 0.5);
+    let [r, g, b] = ramp(t);
+    // lavender haze wanders through the light regions
+    const lv = (1 - t) * (1 - t) * (1 - t) * (0.5 + 0.5 * Math.sin(i * 0.05 + j * 0.03 - time * 0.12)) * 0.55;
+    r = mix(r, LAVENDER[0], lv); g = mix(g, LAVENDER[1], lv); b = mix(b, LAVENDER[2], lv);
+    r = mix(r, 255, rim); g = mix(g, 255, rim); b = mix(b, 255, rim);
+    const o = ((j - 1) * nx + (i - 1)) * 4;
+    data[o] = r; data[o + 1] = g; data[o + 2] = b; data[o + 3] = 255;
+  }
+  ctx.putImageData(img, 0, 0);
+}
+// the specular highlight drifts on its own and eases towards the cursor, like light sliding over chrome
+const hl = document.getElementById('hl');
+let hx = 260, hy = 230;
+function moveHighlight(time) {
+  const idle = Math.min(1, Math.max(0, (time - lastInput - IDLE_DELAY) / 2));
+  const tx = mix(hlX, 351 + 200 * Math.sin(time * 0.31), reduce ? 0 : idle);
+  const ty = mix(hlY, 330 + 150 * Math.cos(time * 0.23), reduce ? 0 : idle);
+  hx += (tx - hx) * 0.06; hy += (ty - hy) * 0.06;
+  hl.setAttribute('cx', hx.toFixed(1)); hl.setAttribute('cy', hy.toFixed(1));
+}
+// pre-seed liquid pools and let them settle, so the screen is alive before anyone touches it
+function seed() {
+  for (let s = 0; s < SEEDS; s++) {
+    const x = W * (0.08 + 0.84 * Math.random()), y = H * (0.1 + 0.8 * Math.random()), a = Math.random() * 6.28;
+    splat(x, y, Math.cos(a) * 0.6, Math.sin(a) * 0.6, 1.6, Math.min(W, H) * (0.14 + 0.08 * Math.random()));
+  }
+  for (let i = 0; i < 90; i++) step();
+}
+seed();
+addEventListener('resize', seed);
+{ // grain: one 160px noise tile, repeated
+  const g = document.createElement('canvas'); g.width = g.height = 160;
+  const gc = g.getContext('2d'), id = gc.createImageData(160, 160);
+  for (let o = 0; o < id.data.length; o += 4) { const n = Math.random() * 255; id.data[o] = id.data[o + 1] = id.data[o + 2] = n; id.data[o + 3] = 255; }
+  gc.putImageData(id, 0, 0);
+  document.getElementById('grain').style.background = `url(${g.toDataURL()})`;
+}
+{ // the logo path masks the whole box (applied after the canvas blur, so edges stay crisp)
+  const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 702 720" preserveAspectRatio="none"><path d="${LOGO_PATH}"/></svg>`;
+  const url = `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
+  Object.assign(box.style, { maskImage: url, webkitMaskImage: url, maskSize: '100% 100%', webkitMaskSize: '100% 100%' });
+  document.querySelectorAll('.logo-path').forEach(p => p.setAttribute('d', LOGO_PATH));
+}
+requestAnimationFrame(frame);
+</script>
+</body>
+</html>

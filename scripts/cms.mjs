@@ -82,4 +82,4 @@ export function renderArticle(homeHtml,post,siteUrl,allPosts=[]){
   return dom.serialize()
 }
 
-export function connectBlogNavigation(doc){for(const a of doc.querySelectorAll('.navbar-6 a,footer nav a'))if(a.getAttribute('href')==='#insights'&&['Blog','Insights'].includes(a.textContent.trim()))a.setAttribute('href','/blog')}
+export function connectBlogNavigation(doc){for(const a of doc.querySelectorAll('.navbar-6 a,footer nav a'))if(a.getAttribute('href')==='#about'&&a.textContent.trim()==='About')a.setAttribute('href','/about');for(const a of doc.querySelectorAll('.navbar-6 a,footer nav a'))if(a.getAttribute('href')==='#insights'&&['Blog','Insights'].includes(a.textContent.trim()))a.setAttribute('href','/blog')}
