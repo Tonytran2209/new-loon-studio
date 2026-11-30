@@ -294,3 +294,6 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 .studio-about-story-symbol{--sand-overflow:160px;max-width:600px}.studio-about-story-symbol iframe{inset:16%;width:68%;height:68%}.studio-about-sand-ring{inset:calc(-1 * var(--sand-overflow));width:calc(100% + 2 * var(--sand-overflow));height:calc(100% + 2 * var(--sand-overflow))}@media(max-width:767px){.studio-about-story-symbol{--sand-overflow:80px;max-width:400px}}
 
 .studio-about-story{overflow:clip}
+
+/* Keep perspective columns visually connected on wide screens. */
+@media(min-width:992px){.studio-about-vision-grid{grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px}.studio-about-vision-copy{max-width:560px;width:100%}.studio-about-vision .studio-about-light-loop{max-width:none;width:100%;justify-self:stretch;aspect-ratio:1}}
