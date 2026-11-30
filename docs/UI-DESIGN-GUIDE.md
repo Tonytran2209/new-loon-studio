@@ -453,3 +453,6 @@ About alignment: navbar, About section containers and footer share `--studio-pag
 About team photo: decorative sampled-color sand canvas with pointer brush/recovery, click to reveal the original image, keyboard-operable replay. Real image is the no-JS/error/reduced-motion fallback. Animation pauses offscreen and when the tab is hidden; sampled grains capped at approximately 22,000 and 30fps. Founding caption is centered.
 
 Photo grain refinement: cached 1.8px grain texture rendered once at up to 2x DPR; no hover displacement, idle wave, spring simulation or continuous animation loop. Click uses an immediate 900ms opacity transition to the original photo.
+
+### About principles — current composition
+What guides us uses a centered title/description group (16px internal gaps, 40px before cards; 32px on mobile). Three equal cards use studio-surface, radius 10px, 32px padding (24px tablet/mobile), 24px grid gap (20px tablet), 48px decorative blue line icons, 20px/1.35 weight-500 titles and 16px/1.6 muted body. Cards have no CTA, hover lift or shadow. On mobile they stack.
