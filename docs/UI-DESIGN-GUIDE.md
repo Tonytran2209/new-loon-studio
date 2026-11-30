@@ -442,8 +442,8 @@ Controls share a 280ms cubic-bezier(.22,.61,.36,1) transition for background, te
 Use a dim backdrop without full-page backdrop blur and a smaller dialog shadow. Reserve scrollbar gutter. Opening a native dialog emits studio:modalchange and pauses background sand/fluid canvases until close. Dialog content is visible on the first frame; a subtle 180ms body entrance starts after two animation frames. Measure INP in the actual deployment; local functional tests do not establish a timing result.
 
 
-## About page — reuse contract
+## About page — shared guide, independent composition
 
-Trang `/about` lấy trực tiếp cấu trúc `#top` và `#solutions` từ HTML homepage sau khi render CMS. Giữ wrapper, typography, khoảng cách, button + chevron và selector CSS gốc; chỉ đổi copy/đích điều hướng. Hero chạy cùng `hero-sand.js`, `glow-fluid.js` và `entrance.js`, với logo fluid được cung cấp nằm trong visual frame rộng của hero. Không đăng ký thêm GSAP cho các component native này.
+Trang `/about` có bố cục biên tập riêng: hero hai cột với copy trái và `logo-fluid.html` bên phải, xếp dọc trên mobile. Không sao chép hero hạt cát, canvas nền lớn, service cards hay process timeline của homepage. Hai vị trí lãnh đạo là Sean — Founder / CEO và Tony Tran — Design Director. Nội dung tiếp nối bằng câu chuyện studio, quan điểm làm việc, đủ 16 logo khách hàng và contact block chung.
 
-Team chỉ có Sean — Founder / CEO và Tony Tran — Design Director. Grid hai cột ở desktop/tablet, một cột trên mobile; dùng `.studio-study`, ảnh 4:3 / 16:10, radius 10px và caption/hover gốc. Điểm crop riêng theo ảnh để giữ khuôn mặt. Section mới tiếp tục padding 80/64/48px, gutter 24/20px, gap 24/20/32px. Giữ đủ 16 logo khách hàng.
+Dùng cùng design tokens, typography, control markup/chevron, hover và entrance timing. Hero giữ outer page gutter + wrapper padding 64px desktop / 48px mobile của home. Các section dùng padding 80/64/48px, gutter 24/20px và grid gap 24/20/32px. Menu cố định ở tablet/mobile có khoảng chừa riêng 64px; không thay đổi section padding để bù menu. Profile dùng khung 4:3 / 16:10, radius 10px và focal point theo ảnh. Logo fluid sandboxed, dừng khi offscreen và tôn trọng reduced motion.
