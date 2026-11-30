@@ -444,6 +444,6 @@ Use a dim backdrop without full-page backdrop blur and a smaller dialog shadow. 
 
 ## About page — shared guide, independent composition
 
-Trang `/about` có bố cục biên tập riêng: hero hai cột với copy trái và `logo-fluid.html` bên phải, xếp dọc trên mobile. Không sao chép hero hạt cát, canvas nền lớn, service cards hay process timeline của homepage. Hai vị trí lãnh đạo là Sean — Founder / CEO và Tony Tran — Design Director. Nội dung tiếp nối bằng câu chuyện studio, quan điểm làm việc, đủ 16 logo khách hàng và contact block chung.
+Trang `/about` có bố cục biên tập riêng: mở đầu căn giữa; tiếp đến section quan điểm hai cột với copy trái và `logo-fluid.html` bên phải; thông điệp căn giữa + ảnh studio rộng; heading lãnh đạo căn giữa và hai profile; các phần xếp dọc trên mobile. Không sao chép hero hạt cát, canvas nền lớn, service cards hay process timeline của homepage. Hai vị trí lãnh đạo là Sean — Founder / CEO và Tony Tran — Design Director. Nội dung tiếp nối bằng câu chuyện studio, quan điểm làm việc, đủ 16 logo khách hàng và contact block chung.
 
 Dùng cùng design tokens, typography, control markup/chevron, hover và entrance timing. Hero giữ outer page gutter + wrapper padding 64px desktop / 48px mobile của home. Các section dùng padding 80/64/48px, gutter 24/20px và grid gap 24/20/32px. Menu cố định ở tablet/mobile có khoảng chừa riêng 64px; không thay đổi section padding để bù menu. Profile dùng khung 4:3 / 16:10, radius 10px và focal point theo ảnh. Logo fluid sandboxed, dừng khi offscreen và tôn trọng reduced motion.
