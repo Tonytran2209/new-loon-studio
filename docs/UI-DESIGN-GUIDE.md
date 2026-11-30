@@ -451,3 +451,5 @@ Dùng cùng design tokens, typography, control markup/chevron, hover và entranc
 About alignment: navbar, About section containers and footer share `--studio-page-gutter` (clamp(1rem,1.67vw,1.5rem), 20px at tablet/mobile) and the same 1440px maximum width. What guides us uses three equal editorial columns on desktop, stacked on mobile. Client logos use a 4-column divided grid (2 on mobile) with a consistent 44px image box (40px mobile).
 
 About team photo: decorative sampled-color sand canvas with pointer brush/recovery, click to reveal the original image, keyboard-operable replay. Real image is the no-JS/error/reduced-motion fallback. Animation pauses offscreen and when the tab is hidden; sampled grains capped at approximately 22,000 and 30fps. Founding caption is centered.
+
+Photo grain refinement: cached 1.8px grain texture rendered once at up to 2x DPR; no hover displacement, idle wave, spring simulation or continuous animation loop. Click uses an immediate 900ms opacity transition to the original photo.
