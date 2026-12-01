@@ -307,3 +307,8 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 
 /* A restrained cool tint keeps portrait contrast close to the originals. */
 .studio-about-person .studio-study-visual::after{opacity:.18}
+
+/* Client wall: quiet spotlight, fine sheen and a small brand caption on hover. */
+.studio-about-logo-grid li{position:relative;isolation:isolate;overflow:hidden;transition:background-color .28s cubic-bezier(.22,.61,.36,1)}.studio-about-logo-grid li::before{content:'';position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at 50% 75%,#dbeaff 0%,#eff5ff 55%,#fff 100%);opacity:0;transition:opacity .28s ease}.studio-about-logo-grid li::after{content:attr(data-client);position:absolute;bottom:12px;left:12px;right:12px;text-align:center;font-size:.8125rem;line-height:1.5;color:var(--studio-muted);opacity:0;transform:translateY(5px);transition:opacity .28s ease,transform .28s cubic-bezier(.22,.61,.36,1);pointer-events:none}.studio-about-logo-grid img{transition:transform .4s cubic-bezier(.22,.61,.36,1);transform-origin:center}
+@media(hover:hover) and (pointer:fine){.studio-about-logo-grid li:hover::before{opacity:1}.studio-about-logo-grid li:hover::after{opacity:1;transform:translateY(0)}.studio-about-logo-grid li:hover img{transform:translateY(-6px) scale(1.045)}}
+@media(prefers-reduced-motion:reduce){.studio-about-logo-grid li,.studio-about-logo-grid li::before,.studio-about-logo-grid li::after,.studio-about-logo-grid img{transition:none}.studio-about-logo-grid li:hover img{transform:none}.studio-about-logo-grid li::after{transform:none}}
