@@ -1,0 +1,258 @@
+{
+  "_id": "aboutPage",
+  "_type": "aboutPage",
+  "intro": {
+    "eyebrow": "Inside the studio",
+    "heading": "About Loon",
+    "description": "We’re a creative studio connecting human perspective and digital craft across brand, web and motion."
+  },
+  "perspective": {
+    "eyebrow": "Our perspective",
+    "heading": "Clear thinking.\nDistinctive design.",
+    "description": "We connect the way a business thinks with the way people experience it. Our work brings clarity to the story, purpose to the design and care to the details."
+  },
+  "primaryCta": {
+    "_type": "link",
+    "label": "Start a project",
+    "href": "#contact"
+  },
+  "secondaryCta": {
+    "_type": "link",
+    "label": "Our approach",
+    "href": "#our-approach"
+  },
+  "story": {
+    "heading": "Good design connects what a business wants to say with what people need to understand.",
+    "description": "Founded in 2021, Loon is part of BON’s growth consulting ecosystem."
+  },
+  "team": {
+    "eyebrow": "Our leadership",
+    "heading": "The people behind Loon",
+    "description": "Business direction and design leadership, closely connected from the first conversation to the final detail."
+  },
+  "principlesIntro": {
+    "eyebrow": "What guides us",
+    "heading": "A point of view. A way of working.",
+    "description": "Human judgement leads the process. The tools support the work, and every decision has a purpose."
+  },
+  "clientsIntro": {
+    "eyebrow": "In good company",
+    "heading": "Good work. Great company.",
+    "description": "A selection of the brands we've worked with."
+  },
+  "leadership": [
+    {
+      "_key": "leader0",
+      "_type": "leader",
+      "name": "Sean",
+      "role": "Founder / CEO",
+      "portrait": {
+        "_type": "image",
+        "localImage": "/assets/about/sean-warm.jpg",
+        "alt": "Sean, Founder / CEO"
+      }
+    },
+    {
+      "_key": "leader1",
+      "_type": "leader",
+      "name": "Tony Tran",
+      "role": "Design Director",
+      "portrait": {
+        "_type": "image",
+        "localImage": "/assets/about/tony-tran-warm.jpg",
+        "alt": "Tony Tran, Design Director"
+      }
+    }
+  ],
+  "principles": [
+    {
+      "_key": "principle0",
+      "_type": "principle",
+      "title": "Start with people.",
+      "description": "Understand your audience, your business and the task at hand before choosing a visual direction."
+    },
+    {
+      "_key": "principle1",
+      "_type": "principle",
+      "title": "Make the complex clear.",
+      "description": "Bring structure to the story. Focus on the details that help people understand, decide and act."
+    },
+    {
+      "_key": "principle2",
+      "_type": "principle",
+      "title": "Build for what comes next.",
+      "description": "Create flexible systems that work together. AI supports exploration; human judgement shapes the outcome."
+    }
+  ],
+  "clients": [
+    {
+      "_key": "client0",
+      "_type": "clientBrand",
+      "name": "Phenikaa",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-01.png",
+        "alt": "Phenikaa logo"
+      }
+    },
+    {
+      "_key": "client1",
+      "_type": "clientBrand",
+      "name": "FaB.",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-02.png",
+        "alt": "FaB. logo"
+      }
+    },
+    {
+      "_key": "client2",
+      "_type": "clientBrand",
+      "name": "SANAN",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-03.png",
+        "alt": "SANAN logo"
+      }
+    },
+    {
+      "_key": "client3",
+      "_type": "clientBrand",
+      "name": "FPT Software",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-04.png",
+        "alt": "FPT Software logo"
+      }
+    },
+    {
+      "_key": "client4",
+      "_type": "clientBrand",
+      "name": "G Studio",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-05.png",
+        "alt": "G Studio logo"
+      }
+    },
+    {
+      "_key": "client5",
+      "_type": "clientBrand",
+      "name": "Viettel",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-06.png",
+        "alt": "Viettel logo"
+      }
+    },
+    {
+      "_key": "client6",
+      "_type": "clientBrand",
+      "name": "ASP",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-07.png",
+        "alt": "ASP logo"
+      }
+    },
+    {
+      "_key": "client7",
+      "_type": "clientBrand",
+      "name": "Client brand DALA",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-08.png",
+        "alt": "Client brand DALA logo"
+      }
+    },
+    {
+      "_key": "client8",
+      "_type": "clientBrand",
+      "name": "BON",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-09.png",
+        "alt": "BON logo"
+      }
+    },
+    {
+      "_key": "client9",
+      "_type": "clientBrand",
+      "name": "Autoblackbox",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-10.png",
+        "alt": "Autoblackbox logo"
+      }
+    },
+    {
+      "_key": "client10",
+      "_type": "clientBrand",
+      "name": "Kasvuly",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-11.png",
+        "alt": "Kasvuly logo"
+      }
+    },
+    {
+      "_key": "client11",
+      "_type": "clientBrand",
+      "name": "Vitexco",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-12.png",
+        "alt": "Vitexco logo"
+      }
+    },
+    {
+      "_key": "client12",
+      "_type": "clientBrand",
+      "name": "Yanxi Chinese",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-13.png",
+        "alt": "Yanxi Chinese logo"
+      }
+    },
+    {
+      "_key": "client13",
+      "_type": "clientBrand",
+      "name": "Brighton Investments",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-14.png",
+        "alt": "Brighton Investments logo"
+      }
+    },
+    {
+      "_key": "client14",
+      "_type": "clientBrand",
+      "name": "Miyork Education",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-15.png",
+        "alt": "Miyork Education logo"
+      }
+    },
+    {
+      "_key": "client15",
+      "_type": "clientBrand",
+      "name": "Cera",
+      "logo": {
+        "_type": "image",
+        "localImage": "/assets/about/clients/client-16.png",
+        "alt": "Cera logo"
+      }
+    }
+  ],
+  "seo": {
+    "title": "About — Loon Studio",
+    "description": "Meet Loon Studio. Human perspective and digital craft, connecting brand, web and motion through one collaborative approach.",
+    "shareImage": {
+      "_type": "image",
+      "localImage": "/assets/about/team.webp",
+      "alt": "Loon Studio team"
+    }
+  }
+}

@@ -1,9 +1,10 @@
 import type {StructureResolver} from 'sanity/structure'
 
 // Fixed document IDs keep homepage/settings as single entries.
-export const singletonTypes = new Set(['homePage', 'siteSettings'])
+export const singletonTypes = new Set(['homePage', 'aboutPage', 'siteSettings'])
 export const structure: StructureResolver = S => S.list().title('Quản lý nội dung').items([
   S.listItem().id('homePage').title('Trang chủ').child(S.document().schemaType('homePage').documentId('homePage').title('Trang chủ')),
+  S.listItem().id('aboutPage').title('Giới thiệu').child(S.document().schemaType('aboutPage').documentId('aboutPage').title('Giới thiệu')),
   S.documentTypeListItem('service').title('Dịch vụ'),
   S.documentTypeListItem('exploration').title('Studio exploration'),
   S.documentTypeListItem('post').title('Bài viết'),

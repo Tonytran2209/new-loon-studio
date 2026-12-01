@@ -1,4 +1,5 @@
 import {defineType, defineField, defineArrayMember} from 'sanity'
+import {aboutPage} from './aboutPage'
 
 const text = (name: string, title: string, required = false) => defineField({name, title, type: 'string', validation: r => required ? r.required() : r})
 const paragraph = (name: string, title: string) => defineField({name, title, type: 'text', rows: 3})
@@ -12,6 +13,7 @@ const listPreview = {select: {title: 'title', media: 'coverImage'}}
 const ordering = [{title: 'Thứ tự hiển thị', name: 'displayOrder', by: [{field: 'order', direction: 'asc' as const}]}]
 
 export const schemaTypes = [
+  aboutPage,
   defineType({name: 'link', title: 'Liên kết', type: 'object', fields: [sourceKey, defineField({name: 'description', title: 'Mô tả menu', type: 'text', rows: 2, hidden: ({parent}) => !parent?.sourceKey?.startsWith('nav-')}), defineField({name: 'serviceValue', type: 'string', hidden: true}), defineField({name: 'dialogId', type: 'string', hidden: true}), text('label', 'Tên nút / liên kết', true), defineField({name: 'href', title: 'Địa chỉ liên kết', type: 'url', description: 'Hỗ trợ https://…, /duong-dan và #section.', validation: r => r.required().uri({allowRelative: true, scheme: ['http', 'https', 'mailto', 'tel']})})]}),
   defineType({name: 'seo', title: 'SEO', type: 'object', fields: [defineField({name: 'title', title: 'Tiêu đề SEO', type: 'string', validation: r => r.max(70).warning('Nên giới hạn khoảng 70 ký tự.')}), defineField({name: 'description', title: 'Mô tả SEO', type: 'text', rows: 3, validation: r => r.max(170).warning('Nên giới hạn khoảng 170 ký tự.')}), image('shareImage', 'Ảnh chia sẻ')]}),
   defineType({name: 'richText', title: 'Nội dung', type: 'array', of: [defineArrayMember({type: 'block', styles: [{title: 'Đoạn văn', value: 'normal'}, {title: 'Tiêu đề 2', value: 'h2'}, {title: 'Tiêu đề 3', value: 'h3'}, {title: 'Trích dẫn', value: 'blockquote'}], marks: {decorators: [{title: 'Đậm', value: 'strong'}, {title: 'Nghiêng', value: 'em'}], annotations: [defineArrayMember({name: 'link', title: 'Liên kết', type: 'object', fields: [defineField({name: 'href', title: 'URL', type: 'url', validation: r => r.required().uri({allowRelative: true, scheme: ['http', 'https', 'mailto', 'tel']})})]})]}}), defineArrayMember({type: 'image', title: 'Ảnh', options: {hotspot: true}, fields: [text('alt', 'Mô tả ảnh (alt)', true), text('caption', 'Chú thích')]})]}),
