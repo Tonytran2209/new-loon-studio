@@ -16,7 +16,7 @@ $$('.w-nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const nav=d
 // Capture dismissal before canvas/interaction handlers can stop propagation.
 const menuDropdowns=$$('.navbar-6 .w-dropdown');
 function closeMegaMenu(dropdown){if(window.jQuery)window.jQuery(dropdown).triggerHandler('w-close');else dropdown.querySelector('.w-dropdown-toggle')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',keyCode:27,bubbles:true}))}
-function dismissOutsideMenus(event){for(const dropdown of menuDropdowns){const toggle=dropdown.querySelector('.w-dropdown-toggle'),panel=dropdown.querySelector('.w-dropdown-list');if(toggle?.getAttribute('aria-expanded')!=='true')continue;const path=event.composedPath();if(path.includes(toggle)||path.includes(panel))continue;closeMegaMenu(dropdown)}}
+function dismissOutsideMenus(event){for(const dropdown of menuDropdowns){const toggle=dropdown.querySelector('.w-dropdown-toggle'),panel=dropdown.querySelector('.w-dropdown-list');if(toggle?.getAttribute('aria-expanded')!=='true')continue;const path=event.composedPath();const content=panel?.querySelector('.navbar_dropdown-list-content-wrapper');if(path.includes(toggle)||path.includes(content||panel))continue;closeMegaMenu(dropdown)}}
 for(const event of ['pointerdown','click','focusin'])document.addEventListener(event,dismissOutsideMenus,true);
 // Pointer events inside canvas iframes do not bubble into the parent document.
 window.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME')menuDropdowns.forEach(closeMegaMenu)},0));
