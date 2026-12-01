@@ -10,7 +10,7 @@ export const aboutPage = defineType({
     defineField({name:'primaryCta',title:'CTA chính',type:'link'}),defineField({name:'secondaryCta',title:'CTA phụ',type:'link'}),
     defineField({name:'story',title:'Câu chuyện Loon',type:'object',fields:[label('heading','Thông điệp'),description]}),
     section('team','Giới thiệu đội ngũ'),
-    defineField({name:'leadership',title:'Lãnh đạo',type:'array',validation:r=>r.length(2),of:[defineArrayMember({name:'leader',type:'object',fields:[label('name','Họ tên'),label('role','Chức danh'),image('portrait','Ảnh chân dung')],preview:{select:{title:'name',subtitle:'role',media:'portrait'}}})]}),
+    defineField({name:'leadership',title:'Lãnh đạo',type:'array',validation:r=>r.length(2),of:[defineArrayMember({name:'leader',type:'object',fields:[label('name','Họ tên'),label('role','Chức danh'),image('portrait','Ảnh chân dung'),defineField({name:'linkedin',title:'LinkedIn cá nhân',type:'url',description:'Nút LinkedIn xuất hiện trên ảnh khi có URL.',validation:r=>r.uri({scheme:['https']}).custom(value=>!value||/^https:\/\/(www\.)?linkedin\.com\/in\/[^/?#]+\/?(?:[?#].*)?$/.test(value)?true:'Dùng URL hồ sơ https://www.linkedin.com/in/…')})],preview:{select:{title:'name',subtitle:'role',media:'portrait'}}})]}),
     section('principlesIntro','What guides us'),
     defineField({name:'principles',title:'Nguyên tắc làm việc',type:'array',validation:r=>r.length(3),of:[defineArrayMember({name:'principle',type:'object',fields:[label('title','Tiêu đề'),description],preview:{select:{title:'title'}}})]}),
     section('clientsIntro','Giới thiệu khách hàng'),

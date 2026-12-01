@@ -348,6 +348,7 @@ export type AboutPage = {
       alt?: string
       _type: 'image'
     }
+    linkedin?: string
     _type: 'leader'
     _key: string
   }>
@@ -592,6 +593,7 @@ export type WebsiteContentQueryResult = Array<
           alt?: string
           _type: 'image'
         } | null
+        linkedin?: string
         _type: 'leader'
         _key: string
       }> | null
