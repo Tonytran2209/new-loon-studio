@@ -312,3 +312,6 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 
 /* Leadership uses the same rounded overlay control as Inside the lab. */
 .studio-about-person .studio-study-visual{position:relative;isolation:isolate}.studio-leader-linkedin{opacity:0;transform:translateY(6px);transition:opacity .2s,transform .2s,background .2s,color .2s}.studio-about-person .studio-study-visual:hover .studio-leader-linkedin,.studio-about-person .studio-study-visual:focus-within .studio-leader-linkedin{opacity:1;visibility:visible;transform:none}.studio-leader-linkedin:focus-visible{outline:2px solid var(--studio-blue);outline-offset:4px}@media(hover:none){.studio-leader-linkedin{opacity:1;visibility:visible;transform:none}}@media(prefers-reduced-motion:reduce){.studio-leader-linkedin{transition:none;transform:none}}
+
+/* Portrait framing follows the source 3:4 photographs at every breakpoint. */
+.studio-about-team .studio-study-visual{aspect-ratio:3/4}.studio-about-team .studio-study-visual>img{width:100%;height:100%;object-fit:cover}
