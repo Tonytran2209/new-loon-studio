@@ -13,6 +13,13 @@ addEventListener('popstate',()=>{const d=document.querySelector('dialog[open]');
 const initial=location.hash.slice(1);if(supportsDialog&&document.getElementById(initial) instanceof HTMLDialogElement)openDialog(initial,null,false);
 // Close mobile navigation after local navigation; native anchor behavior remains intact.
 $$('.w-nav a[href^="#"]').forEach(a=>a.addEventListener('click',()=>{const nav=document.querySelector('.w-nav-button.w--open');if(nav)nav.click();$$('.w-dropdown-toggle[aria-expanded="true"]').forEach(b=>b.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',keyCode:27,bubbles:true})))}));
+// Capture dismissal before canvas/interaction handlers can stop propagation.
+const menuDropdowns=$$('.navbar-6 .w-dropdown');
+function closeMegaMenu(dropdown){if(window.jQuery)window.jQuery(dropdown).triggerHandler('w-close');else dropdown.querySelector('.w-dropdown-toggle')?.dispatchEvent(new KeyboardEvent('keydown',{key:'Escape',keyCode:27,bubbles:true}))}
+function dismissOutsideMenus(event){for(const dropdown of menuDropdowns){const toggle=dropdown.querySelector('.w-dropdown-toggle'),panel=dropdown.querySelector('.w-dropdown-list');if(toggle?.getAttribute('aria-expanded')!=='true')continue;const path=event.composedPath();if(path.includes(toggle)||path.includes(panel))continue;closeMegaMenu(dropdown)}}
+for(const event of ['pointerdown','click','focusin'])document.addEventListener(event,dismissOutsideMenus,true);
+// Pointer events inside canvas iframes do not bubble into the parent document.
+window.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME')menuDropdowns.forEach(closeMegaMenu)},0));
 // Demo-only form. No request, localStorage, analytics or server transmission.
 const form=document.querySelector('#project-form'),status=document.querySelector('#project-status');let latestBrief='';
 function briefFrom(data){return ['LOON STUDIO — PROJECT BRIEF','Demo only: this brief has not been sent.','',`Name: ${data.get('name')}`,`Email: ${data.get('email')}`,`Service: ${data.get('service')}`,'','Project goals:',data.get('message')].join('\n')}
