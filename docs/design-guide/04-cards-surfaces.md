@@ -26,4 +26,4 @@ Phần lớn nội dung nằm trên nền trắng. Chỉ dùng surface khi cần
 
 styles/site.css: service, study, about và contact; scripts/about-content.mjs
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#cards-surfaces) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#cards-surfaces) · [Mục lục](README.md)

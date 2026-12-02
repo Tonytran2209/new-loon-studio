@@ -25,4 +25,4 @@ Một hình dạng control xuyên suốt: chữ nhật bo 10px, cao 44px. Primar
 
 styles/site.css: Button contract, .studio-study-plus, .studio-blog-tools
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#button-variants) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#button-variants) · [Mục lục](README.md)

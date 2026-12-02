@@ -1,19 +1,51 @@
 {
   "cleanUrls": true,
-  "rewrites": [
-    {
-      "source": "/loon-lab",
-      "destination": "/index.html"
-    }
-  ],
+  "rewrites": [],
   "buildCommand": "npm run build",
   "outputDirectory": "dist",
   "installCommand": "npm ci",
   "redirects": [
     {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "new-loon-studio.vercel.app"
+        }
+      ],
+      "destination": "https://www.loonlab.co/:path*",
+      "permanent": true
+    },
+    {
       "source": "/about-us.html",
       "destination": "/about",
       "permanent": true
+    },
+    {
+      "source": "/loon-lab",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/index",
+      "destination": "/",
+      "permanent": true
+    },
+    {
+      "source": "/about-us",
+      "destination": "/about",
+      "permanent": true
+    }
+  ],
+  "headers": [
+    {
+      "source": "/design-guide/:path*",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, follow"
+        }
+      ]
     }
   ]
 }

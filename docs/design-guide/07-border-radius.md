@@ -23,4 +23,4 @@ Bo góc 10px là ngôn ngữ control chủ đạo của Loon; không dùng pill 
 
 styles/site.css: rectangular control contract, dialog, logo grid
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#border-radius) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#border-radius) · [Mục lục](README.md)

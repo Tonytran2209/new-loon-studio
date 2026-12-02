@@ -30,4 +30,4 @@ Nền trắng, chữ trung tính và xanh hành động. Gradient nằm trong vi
 
 styles/site.css: :root, .studio-blog-tools, .studio-field
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#color-palette) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#color-palette) · [Mục lục](README.md)

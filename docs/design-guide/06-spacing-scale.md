@@ -27,4 +27,4 @@ Hệ khoảng cách ưu tiên bội số 4px; token --studio-space hiện là 8p
 
 styles/site.css: :root, .studio-container, .studio-section, shared alignment
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#spacing-scale) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#spacing-scale) · [Mục lục](README.md)

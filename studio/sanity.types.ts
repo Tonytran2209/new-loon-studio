@@ -28,12 +28,14 @@ export type SiteSettings = {
   _createdAt: string
   _updatedAt: string
   _rev: string
+  siteUrl?: string
   siteName?: string
   tagline?: string
   blog?: {
     eyebrow?: string
     heading?: string
     description?: string
+    seo?: Seo
   }
   logo?: {
     asset?: SanityImageAssetReference
@@ -106,6 +108,21 @@ export type SanityImageHotspot = {
   y?: number
   height?: number
   width?: number
+}
+
+export type Seo = {
+  _type: 'seo'
+  noIndex?: boolean
+  title?: string
+  description?: string
+  shareImage?: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: 'image'
+  }
 }
 
 export type Faq = {
@@ -230,20 +247,6 @@ export type Service = {
   cta?: Link
   order?: number
   seo?: Seo
-}
-
-export type Seo = {
-  _type: 'seo'
-  title?: string
-  description?: string
-  shareImage?: {
-    asset?: SanityImageAssetReference
-    media?: unknown
-    hotspot?: SanityImageHotspot
-    crop?: SanityImageCrop
-    alt?: string
-    _type: 'image'
-  }
 }
 
 export type Slug = {
@@ -525,12 +528,12 @@ export type AllSanitySchemaTypes =
   | Link
   | SanityImageCrop
   | SanityImageHotspot
+  | Seo
   | Faq
   | RichText
   | Post
   | Exploration
   | Service
-  | Seo
   | Slug
   | HomePage
   | AboutPage
@@ -547,7 +550,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../scripts/sanity-queries.ts
 // Variable: websiteContentQuery
-// Query: *[_type in ["homePage","aboutPage","siteSettings","service","exploration","post","faq"]]{...,leadership[]{...,portrait{...,asset->{_id,url,metadata{dimensions}}}},clients[]{...,logo{...,asset->{_id,url,metadata{dimensions}}}},logo{...,asset->{_id,url,metadata{dimensions}}},coverImage{...,asset->{_id,url,metadata{dimensions}}},body[]{...,asset->{_id,url,metadata{dimensions}}},answer[]{...,asset->{_id,url,metadata{dimensions}}},auxiliaryPages[]{...,body[]{...,asset->{_id,url,metadata{dimensions}}}},seo{...,shareImage{...,asset->{_id,url}}}}
+// Query: *[_type in ["homePage","aboutPage","siteSettings","service","exploration","post","faq"]]{...,blog{...,seo{...,shareImage{...,asset->{_id,url}}}},leadership[]{...,portrait{...,asset->{_id,url,metadata{dimensions}}}},clients[]{...,logo{...,asset->{_id,url,metadata{dimensions}}}},logo{...,asset->{_id,url,metadata{dimensions}}},coverImage{...,asset->{_id,url,metadata{dimensions}}},body[]{...,asset->{_id,url,metadata{dimensions}}},answer[]{...,asset->{_id,url,metadata{dimensions}}},auxiliaryPages[]{...,body[]{...,asset->{_id,url,metadata{dimensions}}}},seo{...,shareImage{...,asset->{_id,url}}}}
 export type WebsiteContentQueryResult = Array<
   | {
       _id: string
@@ -634,6 +637,7 @@ export type WebsiteContentQueryResult = Array<
       }> | null
       seo: {
         _type: 'seo'
+        noIndex?: boolean
         title?: string
         description?: string
         shareImage: {
@@ -648,6 +652,7 @@ export type WebsiteContentQueryResult = Array<
           _type: 'image'
         } | null
       } | null
+      blog: null
       logo: null
       coverImage: null
       body: null
@@ -720,6 +725,7 @@ export type WebsiteContentQueryResult = Array<
       order?: number
       seo: {
         _type: 'seo'
+        noIndex?: boolean
         title?: string
         description?: string
         shareImage: {
@@ -734,6 +740,7 @@ export type WebsiteContentQueryResult = Array<
           _type: 'image'
         } | null
       } | null
+      blog: null
       leadership: null
       clients: null
       logo: null
@@ -786,6 +793,7 @@ export type WebsiteContentQueryResult = Array<
           }
       > | null
       order?: number
+      blog: null
       leadership: null
       clients: null
       logo: null
@@ -851,6 +859,7 @@ export type WebsiteContentQueryResult = Array<
       }
       seo: {
         _type: 'seo'
+        noIndex?: boolean
         title?: string
         description?: string
         shareImage: {
@@ -865,6 +874,7 @@ export type WebsiteContentQueryResult = Array<
           _type: 'image'
         } | null
       } | null
+      blog: null
       leadership: null
       clients: null
       logo: null
@@ -943,6 +953,7 @@ export type WebsiteContentQueryResult = Array<
       order?: number
       seo: {
         _type: 'seo'
+        noIndex?: boolean
         title?: string
         description?: string
         shareImage: {
@@ -957,6 +968,7 @@ export type WebsiteContentQueryResult = Array<
           _type: 'image'
         } | null
       } | null
+      blog: null
       leadership: null
       clients: null
       logo: null
@@ -1031,6 +1043,7 @@ export type WebsiteContentQueryResult = Array<
       order?: number
       seo: {
         _type: 'seo'
+        noIndex?: boolean
         title?: string
         description?: string
         shareImage: {
@@ -1045,6 +1058,7 @@ export type WebsiteContentQueryResult = Array<
           _type: 'image'
         } | null
       } | null
+      blog: null
       leadership: null
       clients: null
       logo: null
@@ -1057,13 +1071,31 @@ export type WebsiteContentQueryResult = Array<
       _createdAt: string
       _updatedAt: string
       _rev: string
+      siteUrl?: string
       siteName?: string
       tagline?: string
-      blog?: {
+      blog: {
         eyebrow?: string
         heading?: string
         description?: string
-      }
+        seo: {
+          _type: 'seo'
+          noIndex?: boolean
+          title?: string
+          description?: string
+          shareImage: {
+            asset: {
+              _id: string
+              url: string | null
+            } | null
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            alt?: string
+            _type: 'image'
+          } | null
+        } | null
+      } | null
       logo: {
         asset: {
           _id: string
@@ -1152,6 +1184,7 @@ export type WebsiteContentQueryResult = Array<
       }> | null
       seo: {
         _type: 'seo'
+        noIndex?: boolean
         title?: string
         description?: string
         shareImage: {
@@ -1177,7 +1210,7 @@ export type WebsiteContentQueryResult = Array<
 // Query TypeMap
 declare global {
   interface SanityQueries {
-    '*[_type in ["homePage","aboutPage","siteSettings","service","exploration","post","faq"]]{...,leadership[]{...,portrait{...,asset->{_id,url,metadata{dimensions}}}},clients[]{...,logo{...,asset->{_id,url,metadata{dimensions}}}},logo{...,asset->{_id,url,metadata{dimensions}}},coverImage{...,asset->{_id,url,metadata{dimensions}}},body[]{...,asset->{_id,url,metadata{dimensions}}},answer[]{...,asset->{_id,url,metadata{dimensions}}},auxiliaryPages[]{...,body[]{...,asset->{_id,url,metadata{dimensions}}}},seo{...,shareImage{...,asset->{_id,url}}}}': WebsiteContentQueryResult
+    '*[_type in ["homePage","aboutPage","siteSettings","service","exploration","post","faq"]]{...,blog{...,seo{...,shareImage{...,asset->{_id,url}}}},leadership[]{...,portrait{...,asset->{_id,url,metadata{dimensions}}}},clients[]{...,logo{...,asset->{_id,url,metadata{dimensions}}}},logo{...,asset->{_id,url,metadata{dimensions}}},coverImage{...,asset->{_id,url,metadata{dimensions}}},body[]{...,asset->{_id,url,metadata{dimensions}}},answer[]{...,asset->{_id,url,metadata{dimensions}}},auxiliaryPages[]{...,body[]{...,asset->{_id,url,metadata{dimensions}}}},seo{...,shareImage{...,asset->{_id,url}}}}': WebsiteContentQueryResult
   }
 }
 // Lets @sanity/client releases that predate the global registry read it too

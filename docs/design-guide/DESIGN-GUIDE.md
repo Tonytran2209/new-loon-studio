@@ -1,6 +1,6 @@
 # Loon Studio — Design Guide
 
-Phiên bản 2.0 · 02/12/2026 · [Design System trực quan](https://new-loon-studio.vercel.app/design-system)
+Phiên bản 2.0 · 02/12/2026 · [Design System trực quan](https://www.loonlab.co/design-system)
 
 Bộ quy chuẩn UI/UX được đối chiếu với source hiện hành của homepage, About, Blog và post template. Ảnh tham khảo chỉ định hướng cấu trúc trình bày; Loon tiếp tục dùng Inter, xanh #146EF5, control bo 10px và container 1440px.
 
@@ -71,7 +71,7 @@ Nền trắng, chữ trung tính và xanh hành động. Gradient nằm trong vi
 
 styles/site.css: :root, .studio-blog-tools, .studio-field
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#color-palette) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#color-palette) · [Mục lục](README.md)
 
 
 ---
@@ -105,7 +105,7 @@ Inter là font chính, phục vụ từ assets/fonts/fonts.css. Phân cấp dự
 
 styles/site.css: heading classes, .studio-post-content; assets/fonts/fonts.css
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#typography) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#typography) · [Mục lục](README.md)
 
 
 ---
@@ -137,7 +137,7 @@ Một hình dạng control xuyên suốt: chữ nhật bo 10px, cao 44px. Primar
 
 styles/site.css: Button contract, .studio-study-plus, .studio-blog-tools
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#button-variants) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#button-variants) · [Mục lục](README.md)
 
 
 ---
@@ -170,7 +170,7 @@ Phần lớn nội dung nằm trên nền trắng. Chỉ dùng surface khi cần
 
 styles/site.css: service, study, about và contact; scripts/about-content.mjs
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#cards-surfaces) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#cards-surfaces) · [Mục lục](README.md)
 
 
 ---
@@ -202,7 +202,7 @@ Label nằm trên field; placeholder chỉ là ví dụ. Form liên hệ hiện 
 
 styles/site.css: .studio-field, .studio-contact .studio-form; scripts/site.js
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#form-elements) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#form-elements) · [Mục lục](README.md)
 
 
 ---
@@ -236,7 +236,7 @@ Hệ khoảng cách ưu tiên bội số 4px; token --studio-space hiện là 8p
 
 styles/site.css: :root, .studio-container, .studio-section, shared alignment
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#spacing-scale) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#spacing-scale) · [Mục lục](README.md)
 
 
 ---
@@ -266,7 +266,7 @@ Bo góc 10px là ngôn ngữ control chủ đạo của Loon; không dùng pill 
 
 styles/site.css: rectangular control contract, dialog, logo grid
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#border-radius) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#border-radius) · [Mục lục](README.md)
 
 
 ---
@@ -297,7 +297,7 @@ Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel
 
 styles/site.css: --studio-shadow, dialog refinements; scripts/site.js
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#elevation-depth) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#elevation-depth) · [Mục lục](README.md)
 
 
 ---
@@ -329,7 +329,7 @@ Breakpoint dựa trên code hiện hành: 991, 767, 600, 479 và 420px. Không t
 
 styles/site.css media queries; scripts/insights-carousel.js, scripts/hero-sand.js
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#responsive-behavior) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#responsive-behavior) · [Mục lục](README.md)
 
 
 ---

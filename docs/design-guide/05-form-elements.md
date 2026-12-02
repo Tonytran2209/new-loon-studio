@@ -25,4 +25,4 @@ Label nằm trên field; placeholder chỉ là ví dụ. Form liên hệ hiện 
 
 styles/site.css: .studio-field, .studio-contact .studio-form; scripts/site.js
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#form-elements) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#form-elements) · [Mục lục](README.md)

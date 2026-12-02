@@ -25,4 +25,4 @@ Breakpoint dựa trên code hiện hành: 991, 767, 600, 479 và 420px. Không t
 
 styles/site.css media queries; scripts/insights-carousel.js, scripts/hero-sand.js
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#responsive-behavior) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#responsive-behavior) · [Mục lục](README.md)

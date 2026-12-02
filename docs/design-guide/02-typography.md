@@ -27,4 +27,4 @@ Inter là font chính, phục vụ từ assets/fonts/fonts.css. Phân cấp dự
 
 styles/site.css: heading classes, .studio-post-content; assets/fonts/fonts.css
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#typography) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#typography) · [Mục lục](README.md)

@@ -1,6 +1,6 @@
 # Loon Studio — Design Guide
 
-Phiên bản 2.0 · 02/12/2026 · [Design System trực quan](https://new-loon-studio.vercel.app/design-system)
+Phiên bản 2.0 · 02/12/2026 · [Design System trực quan](https://www.loonlab.co/design-system)
 
 Bộ quy chuẩn UI/UX được đối chiếu với source hiện hành của homepage, About, Blog và post template. Ảnh tham khảo chỉ định hướng cấu trúc trình bày; Loon tiếp tục dùng Inter, xanh #146EF5, control bo 10px và container 1440px.
 

@@ -24,4 +24,4 @@
 
 styles/site.css: --studio-shadow, dialog refinements; scripts/site.js
 
-Cập nhật: 02/12/2026 · [Trang Design System](https://new-loon-studio.vercel.app/design-system#elevation-depth) · [Mục lục](README.md)
+Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#elevation-depth) · [Mục lục](README.md)
