@@ -5,3 +5,5 @@
 @media(prefers-reduced-motion:reduce){.ds-page *{scroll-behavior:auto;transition:none!important}}
 
 .ds-root{scroll-padding-top:0}
+/* Typography specimens share one left alignment regardless of source component defaults. */
+.ds-type>div>p{text-align:left;margin-left:0;margin-right:0}
