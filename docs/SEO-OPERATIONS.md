@@ -15,7 +15,7 @@ Canonical origin: **https://www.loonlab.co**. Reviewed 02/12/2026.
 - `scripts/build.mjs`: `/sitemap.xml` includes published Home, About, Blog and article pages, with valid CMS timestamps. noIndex pages are omitted. `/robots.txt` links the canonical sitemap.
 - `/design-system`: noindex, follow. `/design-guide/*`: X-Robots-Tag noindex, follow. Do not disallow these in robots, since crawlers need to see noindex.
 - Preview builds get noindex, follow and robots Disallow: /. Their canonical URLs still point to the production origin.
-- Apex loonlab.co redirects to www via the existing Vercel project domain setting. Former new-loon-studio.vercel.app requests redirect permanently to the canonical host, preserving paths. Existing about-us.html maps to /about. /index and /loon-lab consolidate to /.
+- Apex loonlab.co redirects to www via the existing Vercel project domain setting. A host redirect rule is present for new-loon-studio.vercel.app, preserving paths if the alias is attached again. At the audit date that former alias is not attached to the project and Vercel returns DEPLOYMENT_NOT_FOUND before app routing; it is not a live redirect. Existing about-us.html maps to /about. /index and /loon-lab consolidate to /.
 - Service/exploration content currently lives in homepage sections/dialogs, not independent indexable pages. Do not add fake URLs to sitemap.
 
 ## Domain change procedure
