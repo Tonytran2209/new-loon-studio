@@ -21,7 +21,7 @@ Nền trắng, chữ trung tính và xanh hành động. Gradient nằm trong vi
 
 ### Quy tắc sử dụng
 
-- Wordmark Design System và footer dùng asset assets/brand/loon-studio-wordmark.png được cung cấp. Giữ tỷ lệ 213:30, không gõ lại bằng font hoặc kéo méo ảnh.
+- Header Design System dùng assets/brand/loon-studio-wordmark.png (213:30). Footer dùng assets/brand/loon-trademark.svg (1:1), hiển thị 64×64px. Không gõ lại bằng font hoặc kéo méo logo.
 - Giữ chữ chính #171717 và mô tả #595959 trên nền trắng. Không giảm opacity của đoạn văn cần đọc.
 - Không dùng border nhạt làm tín hiệu lỗi duy nhất; thông báo cần có câu chữ và liên kết với field. Site hiện chưa có token semantic success/warning/error riêng; không coi các màu trong ảnh tham khảo là token của Loon.
 - Visual palette được lấy từ ảnh trừu tượng, light-loop và logo-fluid hiện có. Màu nền fluid #DCE3FB là màu hỗ trợ asset, không phải CTA mới.

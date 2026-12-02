@@ -317,3 +317,5 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 .studio-about-team .studio-study-visual{aspect-ratio:3/4}.studio-about-team .studio-study-visual>img{width:100%;height:100%;object-fit:cover}
 
 .studio-wordmark img{display:block;width:180px;max-width:100%;height:auto}
+
+.studio-footer .studio-wordmark img{width:64px;height:64px;object-fit:contain}

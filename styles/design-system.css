@@ -10,3 +10,5 @@
 .ds-intro h1{text-align:left;margin-left:0;margin-right:0}
 
 .ds-header .studio-wordmark,.ds-footer .studio-wordmark{flex-shrink:0}.ds-header .studio-wordmark img,.ds-footer .studio-wordmark img{width:180px;height:auto}@media(max-width:767px){.ds-header .studio-wordmark img{width:145px}}
+
+.ds-footer .studio-wordmark img{width:64px;height:64px;object-fit:contain}
