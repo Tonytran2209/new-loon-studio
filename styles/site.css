@@ -315,3 +315,5 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 
 /* Portrait framing follows the source 3:4 photographs at every breakpoint. */
 .studio-about-team .studio-study-visual{aspect-ratio:3/4}.studio-about-team .studio-study-visual>img{width:100%;height:100%;object-fit:cover}
+
+.studio-wordmark img{display:block;width:180px;max-width:100%;height:auto}
