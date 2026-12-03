@@ -28,7 +28,7 @@ export function renderWork(homeHtml,posts,settings,siteUrl){
   root.querySelector('[data-blog-empty] p').textContent='Project stories will appear here when they are published in Sanity.'
   root.querySelector('[data-blog-empty-reset]').textContent='Show all projects'
   root.querySelector('[data-blog-more]').textContent='Load more projects'
-  root.querySelectorAll('.navbar-6 a[aria-current="page"]').forEach(a=>a.removeAttribute('aria-current'))
+  doc.querySelectorAll('.navbar-6 a[aria-current="page"]').forEach(a=>a.removeAttribute('aria-current'))
   for(const a of doc.querySelectorAll('.navbar-6 a[href="/work"]'))a.setAttribute('aria-current','page')
   doc.querySelectorAll('link[rel="canonical"]').forEach(a=>a.remove())
   const canonical=doc.createElement('link');canonical.rel='canonical';canonical.href=siteUrl+'/work';doc.head.append(canonical)
