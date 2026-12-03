@@ -1,3 +1,4 @@
+import {contactEmail} from './contact-email.mjs';
 import {publicForm,validateAnswers} from './form-model.mjs';
 import {createClient} from '@sanity/client';
 import {createHash, createHmac} from 'node:crypto';
@@ -17,7 +18,8 @@ export function emailFor(doc,settings){
  const intro=expand(settings.introduction||'A new project enquiry has arrived from {{name}}.');
  const answers=doc.answers||[{label:'Name',value:doc.name},{label:'Email',value:doc.email},{label:'Service',value:doc.service},{label:'Message',value:doc.message}];
  const text=[intro,'',`Form: ${doc.formTitle||'Project enquiry'}`,...answers.map(a=>`${a.label}: ${a.value}`),'',`Received: ${doc.receivedAt}`,`Reference: ${doc._id}`].join('\n');
- return {from:'Loon Studio <website@loonlab.co>',to:[settings.recipient],reply_to:doc.email,subject,text,html:`<div style="font-family:Arial,sans-serif;color:#171717;max-width:600px;margin:auto;padding:32px"><h2 style="color:#146ef5">Loon Studio</h2><p>${escape(intro)}</p><p><b>Form:</b> ${escape(doc.formTitle||'Project enquiry')}</p><hr style="border:0;border-top:1px solid #e5e7eb">${answers.map(a=>`<p style="white-space:pre-wrap"><b>${escape(a.label)}:</b> ${escape(a.value)}</p>`).join('')}<p style="font-size:12px;color:#666">${escape(doc.receivedAt)} · ${escape(doc._id)}</p></div>`};
+ const branded=contactEmail(doc,intro,answers);
+ return {from:'Loon Studio <website@loonlab.co>',to:[settings.recipient],reply_to:doc.email,subject,text:text+'\n\nView enquiry in Sanity: '+branded.studioUrl,html:branded.html,attachments:branded.attachments};
 }
 export async function notify(c,doc,settings){
  try{

@@ -50,7 +50,8 @@
   ],
   "functions": {
     "api/contact.js": {
-      "maxDuration": 60
+      "maxDuration": 60,
+      "includeFiles": "assets/brand/loon-trademark-email.png"
     }
   }
 }
