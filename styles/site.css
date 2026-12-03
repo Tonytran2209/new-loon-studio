@@ -319,3 +319,6 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 .studio-wordmark img{display:block;width:180px;max-width:100%;height:auto}
 
 .studio-footer .studio-wordmark img{width:64px;height:64px;object-fit:contain}
+
+/* Blog, article, work and About pages share one H1 scale. */
+.studio-blog-header h1.studio-page-title,.studio-article-page .studio-post-header h1.studio-page-title,.studio-about-intro h1.studio-page-title{font-size:clamp(2.25rem,4.6vw,3.625rem);font-weight:500;line-height:1.1;letter-spacing:-.028em}
