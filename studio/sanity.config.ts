@@ -14,13 +14,15 @@ export default defineConfig({
   plugins: [structureTool({structure}), visionTool()],
 
   document: {
-    actions: (actions, context) => singletonTypes.has(context.schemaType)
+    actions: (actions, context) => ['contactSettings','contactSubmission'].includes(context.schemaType)
+      ? actions.filter(item => !['publish','unpublish','duplicate','delete'].includes(item.action || ''))
+      : singletonTypes.has(context.schemaType)
       ? actions.filter(item => item.action !== 'duplicate' && item.action !== 'delete')
       : actions,
   },
 
   schema: {
     types: schemaTypes,
-    templates: templates => templates.filter(t => !singletonTypes.has(t.schemaType)),
+    templates: templates => templates.filter(t => !singletonTypes.has(t.schemaType) && t.schemaType !== 'contactSubmission'),
   },
 })

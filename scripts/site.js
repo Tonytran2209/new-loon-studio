@@ -20,14 +20,21 @@ function dismissOutsideMenus(event){for(const dropdown of menuDropdowns){const t
 for(const event of ['pointerdown','click','focusin'])document.addEventListener(event,dismissOutsideMenus,true);
 // Pointer events inside canvas iframes do not bubble into the parent document.
 window.addEventListener('blur',()=>setTimeout(()=>{if(document.activeElement?.tagName==='IFRAME')menuDropdowns.forEach(closeMegaMenu)},0));
-// Demo-only form. No request, localStorage, analytics or server transmission.
-const form=document.querySelector('#project-form'),status=document.querySelector('#project-status');let latestBrief='';
-function briefFrom(data){return ['LOON STUDIO — PROJECT BRIEF','Demo only: this brief has not been sent.','',`Name: ${data.get('name')}`,`Email: ${data.get('email')}`,`Service: ${data.get('service')}`,'','Project goals:',data.get('message')].join('\n')}
-form.addEventListener('submit',e=>{e.preventDefault();if(!form.reportValidity())return;const data=new FormData(form);for(const key of ['name','message']){const field=form.elements.namedItem(key);field.setCustomValidity(String(data.get(key)||'').trim()?'':'Please enter a value.');if(!field.reportValidity())return}latestBrief=briefFrom(data);status.hidden=false;status.querySelector('[data-summary]').textContent=`Thanks, ${String(data.get('name')).trim()}. Your ${String(data.get('service')).toLowerCase()} brief is ready to review. This is a demo confirmation; nothing has been sent.`;status.focus({preventScroll:true});status.scrollIntoView({behavior:reduced.matches?'instant':'smooth',block:'nearest'})});
-$$('input,textarea',form).forEach(e=>e.addEventListener('input',()=>{e.setCustomValidity('');if(!status.hidden){status.hidden=true;latestBrief=''}}));$$('select',form).forEach(e=>e.addEventListener('change',()=>{status.hidden=true;latestBrief=''}));
-document.querySelector('#download-brief').addEventListener('click',()=>{if(!latestBrief)return;const url=URL.createObjectURL(new Blob([latestBrief],{type:'text/plain;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='loon-studio-project-brief.txt';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);notify('Brief downloaded. No information was sent.')});
-document.querySelector('#copy-brief').addEventListener('click',async()=>{if(!latestBrief)return;try{await navigator.clipboard.writeText(latestBrief);notify('Brief copied. No information was sent.')}catch{const d=document.querySelector('#copy-fallback'),area=d.querySelector('textarea');area.value=latestBrief;openDialog(d.id,document.querySelector('#copy-brief'));area.focus();area.select()}});
-form.querySelector('button[type="submit"]').disabled=false;
+// Contact requests are stored server-side before confirmation.
+const form=document.querySelector('#project-form'),status=document.querySelector('#project-status');
+let requestId=crypto.randomUUID(),sending=false,sent=false;
+const submitButton=form.querySelector('button[type="submit"]'),submitLabel=submitButton.textContent;
+function contactStatus(title,message){status.hidden=false;status.querySelector('h3').textContent=title;status.querySelector('[data-summary]').textContent=message;status.focus({preventScroll:true})}
+form.addEventListener('submit',async e=>{e.preventDefault();if(sending||sent||!form.reportValidity())return;
+ const data=Object.fromEntries(new FormData(form));
+ for(const key of ['name','message']){const field=form.elements.namedItem(key);field.setCustomValidity(String(data[key]||'').trim()?'':'Please enter a value.');if(!field.reportValidity())return}
+ sending=true;submitButton.disabled=true;submitButton.textContent='Sending…';form.setAttribute('aria-busy','true');
+ try{const response=await fetch('/api/contact',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({...data,requestId}),signal:AbortSignal.timeout(45000)});const result=await response.json();if(!response.ok||!result.ok)throw Error(result.error||'Please try again shortly.');sent=true;submitButton.textContent='Enquiry received';contactStatus('Thank you for reaching out.',`Thanks, ${data.name.trim()}. Your enquiry has been received. We will reply to your email.`)}
+ catch(error){contactStatus('Your enquiry was not confirmed.',error.name==='TimeoutError'?'The request timed out. Please retry; your enquiry will not be duplicated.':error.message);submitButton.disabled=false;submitButton.textContent=submitLabel}
+ finally{sending=false;form.removeAttribute('aria-busy')}
+});
+$$('input,textarea,select',form).forEach(field=>field.addEventListener('input',()=>{field.setCustomValidity('');if(sent){sent=false;requestId=crypto.randomUUID();submitButton.disabled=false;submitButton.textContent=submitLabel}status.hidden=true}));
+submitButton.disabled=false;
 // The user can browse without JavaScript; hide links to dialogs only when unsupported.
 if(!supportsDialog)$$('[data-dialog]').forEach(a=>{a.href='#contact';a.removeAttribute('data-dialog')});
 

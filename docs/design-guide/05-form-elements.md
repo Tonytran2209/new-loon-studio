@@ -2,7 +2,7 @@
 
 ## Form Elements
 
-Label nằm trên field; placeholder chỉ là ví dụ. Form liên hệ hiện là demo cục bộ, không gửi dữ liệu ra server.
+Label nằm trên field; placeholder chỉ là ví dụ. Form liên hệ gửi qua API server, lưu riêng tư trong Sanity và gửi email qua Resend. Design System specimen vẫn là demo cục bộ.
 
 | Thành phần | Thông số hiện hành | Hành vi |
 | --- | --- | --- |
@@ -12,12 +12,12 @@ Label nằm trên field; placeholder chỉ là ví dụ. Form liên hệ hiện 
 | Contact textarea | Min-height 104px; padding 10px 12px; resize vertical | Nội dung dài được cuộn; không fixed-height cho text |
 | Contact form surface | Padding 28px desktop; 20px 16px ≤479px; gap 16px | Name/email 2 cột; 1 cột ≤479px; submit full-width |
 | Validation | Name, email và project message required | HTML constraints + kiểm tra chỉ có khoảng trắng |
-| Confirmation | Role/status; copy/download brief; cập nhật thông báo | Nói rõ Nothing is sent; chỉnh dữ liệu thì ẩn brief cũ |
+| Confirmation | Role/status; loading, error và xác nhận nhận yêu cầu | Chỉ xác nhận sau khi server lưu thành công; retry dùng cùng request ID |
 
 ### Quy tắc sử dụng
 
 - Giữ label liên kết input bằng for/id hoặc nesting. Required và error phải có câu chữ; không truyền đạt chỉ bằng màu.
-- Demo gồm name, email, service, project message. Không khôi phục company/timeline từ bản cũ.
+- Form gồm name, email, service, project message. Không khôi phục company/timeline từ bản cũ.
 - Không báo gửi thành công hoặc tạo loading giả khi chưa có backend. Không lưu dữ liệu cá nhân trong Design System demo.
 - Contact hiện dùng chữ field 14px; khi áp dụng form mới trên mobile ưu tiên 16px để tránh tự zoom. Đây là khuyến nghị cho mở rộng, không phải thay đổi âm thầm site hiện tại.
 

@@ -18,7 +18,7 @@ The user's explicit instructions take priority. A reference screenshot does not 
 - Leadership photos stay 3:4 on all screens; logos use contain. Logo grid: one 1px border + 1px gaps, container padding 0. Principle cards retain the light surface, blue 24px icon above the heading, and no shadow.
 - Keep existing motion and accessibility contracts: semantic text under decorative canvas, reduced-motion fallback, pause offscreen/background, keyboard focus, touch alternatives and correct link/button semantics.
 - Webflow owns menu/tab state. Use its close mechanism; preserve outside dismissal including menu side padding and iframe areas. Do not add a competing open-state controller.
-- Never invent client logos, testimonials, results, personal profile URLs or successful network submissions. The contact form is a local demo until a backend is explicitly implemented.
+- Never invent client logos, testimonials, results, personal profile URLs or successful network submissions. The contact form uses api/contact.js and server/contact.mjs. Save submissions only under private contacts.* IDs; contact.settings is private. Never publish contact data through website GROQ or editorial webhooks.
 
 ## Source ownership
 
