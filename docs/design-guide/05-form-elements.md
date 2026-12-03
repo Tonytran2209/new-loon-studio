@@ -11,7 +11,7 @@ Label nằm trên field; placeholder chỉ là ví dụ. Form liên hệ dùng m
 | Contact input/select | Min-height 44px; padding 10px 12px; 14px / 22px | Label 14/20; gap 6px; kiểm tra zoom trên thiết bị thật |
 | Contact textarea | Min-height 104px; padding 10px 12px; resize vertical | Nội dung dài được cuộn; không fixed-height cho text |
 | Contact form surface | Padding 28px desktop; 20px 16px ≤479px; gap 16px | Name/email 2 cột; 1 cột ≤479px; submit full-width |
-| Validation | Name, email và project message required | HTML constraints + kiểm tra chỉ có khoảng trắng |
+| Validation | Required theo từng field; text/tel/textarea có chế độ không giới hạn hoặc min/max tùy chỉnh | Browser và API chặn giá trị bắt buộc trống/khoảng trắng; optional có thể để trống |
 | Confirmation | Role/status; loading, error và xác nhận nhận yêu cầu | Chỉ xác nhận sau khi server lưu thành công; retry dùng cùng request ID |
 
 ### Quy tắc sử dụng

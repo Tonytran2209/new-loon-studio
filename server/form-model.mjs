@@ -6,8 +6,11 @@ export function fieldsFor(form){
  if(!/^[a-z][a-zA-Z0-9_]{0,39}$/.test(f.name||'')||badKeys.has(f.name)||seen.has(f.name)||!fieldTypes.includes(f.type)||!f.label?.trim())throw Error('Form configuration unavailable');seen.add(f.name);
  const options=Array.isArray(f.options)?f.options.filter(x=>typeof x==='string'&&x.trim()&&x.length<=200):[];
  if(f.type==='select'&&(!options.length||options.length>30||new Set(options).size!==options.length))throw Error('Form configuration unavailable');
- const maxLength=Math.min(f.type==='textarea'?3000:254,Math.max(1,f.maxLength|| (f.type==='textarea'?3000:254)));
- const minLength=Math.max(0,Math.min(maxLength,f.minLength||0));
+ const textField=['text','tel','textarea'].includes(f.type);
+ const unlimited=textField&&f.lengthMode==='none';
+ const maxLength=unlimited?null:f.type==='email'?254:textField?(f.maxLength??null):null;
+ const minLength=unlimited||!textField?0:(f.minLength??0);
+ if(!Number.isInteger(minLength)||minLength<0||minLength>15000||(maxLength!==null&&(!Number.isInteger(maxLength)||maxLength<1||maxLength>15000||minLength>maxLength)))throw Error('Form configuration unavailable');
  return {name:f.name,type:f.type,label:f.label.slice(0,120),placeholder:String(f.placeholder||'').slice(0,200),description:String(f.description||'').slice(0,400),required:f.required===true,minLength,maxLength,options,width:f.width==='half'?'half':'full'};
  });
  if(!fields.some(f=>f.name==='email'&&f.type==='email'&&f.required))throw Error('Form requires an enabled, required email field');
@@ -18,7 +21,7 @@ export function validateAnswers(body,form){
  if(body.formId!==form._id||body.formVersion!==form._rev)throw Error('Please reload this page; the form has changed.');
  const source=body.answers;if(!source||typeof source!=='object'||Array.isArray(source))throw Error('Please complete the form.');
  const fields=fieldsFor(form),allowed=new Set(fields.map(f=>f.name));if(Object.keys(source).some(k=>!allowed.has(k)))throw Error('Please reload this page before submitting.');
- const answers=fields.map(f=>{let value=source[f.name];if(f.type==='checkbox'){if(value!==undefined&&typeof value!=='boolean')throw Error('Please check '+f.label);value=value===true;if(f.required&&!value)throw Error('Please check '+f.label);}else{if(value!==undefined&&typeof value!=='string')throw Error('Please check '+f.label);value=(value||'').trim();if((f.required&&!value)||(value&&(value.length<f.minLength||value.length>f.maxLength||/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value))))throw Error('Please check '+f.label);if(value&&f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))throw Error('Enter a valid email address.');if(value&&f.type==='select'&&!f.options.includes(value))throw Error('Please choose a valid '+f.label);}
+ const answers=fields.map(f=>{let value=source[f.name];if(f.type==='checkbox'){if(value!==undefined&&typeof value!=='boolean')throw Error('Please check '+f.label);value=value===true;if(f.required&&!value)throw Error('Please check '+f.label);}else{if(value!==undefined&&typeof value!=='string')throw Error('Please check '+f.label);value=(value||'').trim();if((f.required&&!value)||(value&&(value.length<f.minLength||(f.maxLength!==null&&value.length>f.maxLength)||/[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(value))))throw Error('Please check '+f.label);if(value&&f.type==='email'&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value))throw Error('Enter a valid email address.');if(value&&f.type==='select'&&!f.options.includes(value))throw Error('Please choose a valid '+f.label);}
  return {_key:f.name,name:f.name,label:f.label,type:f.type,value:String(value)};});
  return {answers,name:answers.find(a=>a.name==='name')?.value||'Website visitor',email:answers.find(a=>a.name==='email').value,service:answers.find(a=>a.name==='service')?.value||form.title,message:answers.find(a=>a.name==='message')?.value||'',formId:form._id,formTitle:form.title,formVersion:form._rev};
 }

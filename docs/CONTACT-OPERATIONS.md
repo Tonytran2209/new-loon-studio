@@ -19,3 +19,9 @@ Sanity → **Mẫu form liên hệ** creates, duplicates and publishes form temp
 Choose the published form under **Trang chủ → Banner CTA → Mẫu form sử dụng**. The shared CTA on every page reads this selection. Publish templates/selection; private notification settings use liveEdit and take effect without Publish. Runtime GET `/api/contact` returns an explicit public projection; drafts, private recipients and email templates are never exposed. Form schema changes require the visitor to reload before submitting. Existing submissions retain form ID/title/revision and answer label/value snapshots. Use Yêu cầu theo mẫu form to filter by template. Global request payload limit remains 16 KB.
 
 **Thông báo liên hệ → Thông báo riêng theo mẫu** sets optional recipient, subject and introduction overrides for each form. Empty override values fall back to the defaults. All fields stay in private `contact.settings`. Email sender remains the verified domain. The existing rate limit is shared across forms.
+
+## Required and character limits
+
+Each field has **Bắt buộc điền trước khi gửi**. For text/tel/textarea, choose **Không giới hạn ký tự** or **Tùy chỉnh tối thiểu / tối đa**. Custom mode accepts a minimum (blank/0 = none), and an optional maximum (blank = no field maximum). Optional fields may remain empty even when a minimum is configured; if filled they must satisfy it. Required whitespace-only values are rejected. Email remains required and has its normal 254-character maximum. Checkbox and select use required/allowed-choice validation, not character counts. The API and browser apply the same rules; the 16 KB overall request limit remains enforced.
+
+Existing forms are migrated without changing their required flags, content or existing min/max values. Fields with existing limits use custom mode; fields without limits use none. Hidden min/max values are ignored in none mode and retained for later re-enabling.
