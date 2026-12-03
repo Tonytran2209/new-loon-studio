@@ -12,7 +12,7 @@ export function renderWork(homeHtml,posts,settings,siteUrl){
   const content=settings.work||{},items=posts.filter(post=>post.isProject)
   const pageSettings={...settings,blog:{...content,eyebrow:content.eyebrow||'Selected projects',heading:content.heading||'Stories behind the work.',description:content.description||'Ideas, craft and outcomes from projects shaped with Loon Studio.'}}
   const dom=new JSDOM(renderBlog(homeHtml,items,pageSettings,siteUrl)),doc=dom.window.document,root=doc.querySelector('.studio-blog')
-  root.classList.add('studio-work');root.dataset.itemLabel='project'
+  root.classList.add('studio-work');root.dataset.itemLabel='project';root.setAttribute('aria-labelledby','work-heading')
   root.querySelector('.studio-blog-header .studio-eyebrow').textContent=pageSettings.blog.eyebrow
   root.querySelector('#blog-heading').id='work-heading'
   root.querySelector('#work-heading').textContent=pageSettings.blog.heading
