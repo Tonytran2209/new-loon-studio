@@ -22,7 +22,8 @@ const dist=path.join(root,'dist');await rm(dist,{recursive:true,force:true});awa
 // Explicit allowlist ensures Studio source, credentials and migration backups never enter the public build.
 for(const name of ['assets','styles','scripts','cdn.prod.website-files.com','cdnjs.cloudflare.com','d3e54v103j8qbb.cloudfront.net'])await cp(path.join(root,name),path.join(dist,name),{recursive:true,filter:source=>name!=='scripts'||source===path.join(root,'scripts')||source.endsWith('.js')})
 await writeFile(path.join(dist,'index.html'),seoHTML(html,'/',{...settings.seo,...home.seo}));await writeFile(path.join(dist,'loon-lab.html'),seoHTML(html,'/',{...settings.seo,...home.seo}))
-await mkdir(path.join(dist,'blog'),{recursive:true});await writeFile(path.join(dist,'blog/index.html'),seoHTML(renderBlog(html,posts,settings,siteUrl),'/blog',settings.blog?.seo||{}))\nawait mkdir(path.join(dist,'work'),{recursive:true});await writeFile(path.join(dist,'work/index.html'),seoHTML(renderWork(html,posts,settings,siteUrl),'/work',settings.work?.seo||{}))
+await mkdir(path.join(dist,'blog'),{recursive:true});await writeFile(path.join(dist,'blog/index.html'),seoHTML(renderBlog(html,posts,settings,siteUrl),'/blog',settings.blog?.seo||{}))
+await mkdir(path.join(dist,'work'),{recursive:true});await writeFile(path.join(dist,'work/index.html'),seoHTML(renderWork(html,posts,settings,siteUrl),'/work',settings.work?.seo||{}))
 await mkdir(path.join(dist,'about'),{recursive:true});await writeFile(path.join(dist,'about/index.html'),seoHTML(renderAbout(html,siteUrl,about),'/about',about.seo||{}))
 await mkdir(path.join(dist,'design-system'),{recursive:true});await writeFile(path.join(dist,'design-system/index.html'),seoHTML(renderDesignSystem(html,siteUrl,about),'/design-system',{}))
 await cp(path.join(root,'docs/design-guide'),path.join(dist,'design-guide'),{recursive:true})
