@@ -37,6 +37,12 @@ export type SiteSettings = {
     description?: string
     seo?: Seo
   }
+  work?: {
+    eyebrow?: string
+    heading?: string
+    description?: string
+    seo?: Seo
+  }
   logo?: {
     asset?: SanityImageAssetReference
     media?: unknown
@@ -193,6 +199,30 @@ export type Post = {
   readingMinutes?: number
   body?: RichText
   cta?: Link
+  order?: number
+  seo?: Seo
+}
+export type WorkProject = {
+  _id: string
+  _type: 'workProject'
+  _createdAt: string
+  _updatedAt: string
+  _rev: string
+  featured?: boolean
+  title?: string
+  slug?: Slug
+  excerpt?: string
+  coverImage?: {
+    asset?: SanityImageAssetReference
+    media?: unknown
+    hotspot?: SanityImageHotspot
+    crop?: SanityImageCrop
+    alt?: string
+    _type: 'image'
+  }
+  category?: string
+  publishedAt?: string
+  body?: RichText
   order?: number
   seo?: Seo
 }
@@ -550,7 +580,7 @@ export type AllSanitySchemaTypes =
 
 // Source: ../scripts/sanity-queries.ts
 // Variable: websiteContentQuery
-// Query: *[_type in ["homePage","aboutPage","siteSettings","service","exploration","post","faq"]]{...,blog{...,seo{...,shareImage{...,asset->{_id,url}}}},leadership[]{...,portrait{...,asset->{_id,url,metadata{dimensions}}}},clients[]{...,logo{...,asset->{_id,url,metadata{dimensions}}}},logo{...,asset->{_id,url,metadata{dimensions}}},coverImage{...,asset->{_id,url,metadata{dimensions}}},body[]{...,asset->{_id,url,metadata{dimensions}}},answer[]{...,asset->{_id,url,metadata{dimensions}}},auxiliaryPages[]{...,body[]{...,asset->{_id,url,metadata{dimensions}}}},seo{...,shareImage{...,asset->{_id,url}}}}
+// Query: *[_type in ["homePage","aboutPage","siteSettings","service","exploration","post","workProject","faq"]]{...,blog{...,seo{...,shareImage{...,asset->{_id,url}}}},work{...,seo{...,shareImage{...,asset->{_id,url}}}},leadership[]{...,portrait{...,asset->{_id,url,metadata{dimensions}}}},clients[]{...,logo{...,asset->{_id,url,metadata{dimensions}}}},logo{...,asset->{_id,url,metadata{dimensions}}},coverImage{...,asset->{_id,url,metadata{dimensions}}},body[]{...,asset->{_id,url,metadata{dimensions}}},answer[]{...,asset->{_id,url,metadata{dimensions}}},auxiliaryPages[]{...,body[]{...,asset->{_id,url,metadata{dimensions}}}},seo{...,shareImage{...,asset->{_id,url}}}}
 export type WebsiteContentQueryResult = Array<
   | {
       _id: string
@@ -653,6 +683,7 @@ export type WebsiteContentQueryResult = Array<
         } | null
       } | null
       blog: null
+      work: null
       logo: null
       coverImage: null
       body: null
@@ -741,6 +772,7 @@ export type WebsiteContentQueryResult = Array<
         } | null
       } | null
       blog: null
+      work: null
       leadership: null
       clients: null
       logo: null
@@ -794,6 +826,7 @@ export type WebsiteContentQueryResult = Array<
       > | null
       order?: number
       blog: null
+      work: null
       leadership: null
       clients: null
       logo: null
@@ -875,6 +908,7 @@ export type WebsiteContentQueryResult = Array<
         } | null
       } | null
       blog: null
+      work: null
       leadership: null
       clients: null
       logo: null
@@ -969,6 +1003,96 @@ export type WebsiteContentQueryResult = Array<
         } | null
       } | null
       blog: null
+      work: null
+      leadership: null
+      clients: null
+      logo: null
+      answer: null
+      auxiliaryPages: null
+    }
+  | {
+      _id: string
+      _type: 'workProject'
+      _createdAt: string
+      _updatedAt: string
+      _rev: string
+      featured?: boolean
+      title?: string
+      slug?: Slug
+      excerpt?: string
+      coverImage: {
+        asset: {
+          _id: string
+          url: string | null
+          metadata: {
+            dimensions: SanityImageDimensions | null
+          } | null
+        } | null
+        media?: unknown
+        hotspot?: SanityImageHotspot
+        crop?: SanityImageCrop
+        alt?: string
+        _type: 'image'
+      } | null
+      category?: string
+      publishedAt?: string
+      body: Array<
+        | {
+            children?: Array<{
+              marks?: Array<string>
+              text?: string
+              _type: 'span'
+              _key: string
+            }>
+            style?: 'blockquote' | 'h2' | 'h3' | 'normal'
+            listItem?: 'bullet' | 'number'
+            markDefs?: Array<{
+              href?: string
+              _type: 'link'
+              _key: string
+            }>
+            level?: number
+            _type: 'block'
+            _key: string
+            asset: null
+          }
+        | {
+            asset: {
+              _id: string
+              url: string | null
+              metadata: {
+                dimensions: SanityImageDimensions | null
+              } | null
+            } | null
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            alt?: string
+            caption?: string
+            _type: 'image'
+            _key: string
+          }
+      > | null
+      order?: number
+      seo: {
+        _type: 'seo'
+        noIndex?: boolean
+        title?: string
+        description?: string
+        shareImage: {
+          asset: {
+            _id: string
+            url: string | null
+          } | null
+          media?: unknown
+          hotspot?: SanityImageHotspot
+          crop?: SanityImageCrop
+          alt?: string
+          _type: 'image'
+        } | null
+      } | null
+      blog: null
+      work: null
       leadership: null
       clients: null
       logo: null
@@ -1059,6 +1183,7 @@ export type WebsiteContentQueryResult = Array<
         } | null
       } | null
       blog: null
+      work: null
       leadership: null
       clients: null
       logo: null
@@ -1075,6 +1200,28 @@ export type WebsiteContentQueryResult = Array<
       siteName?: string
       tagline?: string
       blog: {
+        eyebrow?: string
+        heading?: string
+        description?: string
+        seo: {
+          _type: 'seo'
+          noIndex?: boolean
+          title?: string
+          description?: string
+          shareImage: {
+            asset: {
+              _id: string
+              url: string | null
+            } | null
+            media?: unknown
+            hotspot?: SanityImageHotspot
+            crop?: SanityImageCrop
+            alt?: string
+            _type: 'image'
+          } | null
+        } | null
+      } | null
+      work: {
         eyebrow?: string
         heading?: string
         description?: string

@@ -7,6 +7,7 @@ export const structure: StructureResolver = S => S.list().title('Quản lý nộ
   S.listItem().id('aboutPage').title('Giới thiệu').child(S.document().schemaType('aboutPage').documentId('aboutPage').title('Giới thiệu')),
   S.documentTypeListItem('service').title('Dịch vụ'),
   S.documentTypeListItem('exploration').title('Studio exploration'),
+  S.documentTypeListItem('workProject').title('Work — Dự án'),
   S.documentTypeListItem('post').title('Bài viết'),
   S.documentTypeListItem('contactForm').title('Mẫu form liên hệ'),
   S.listItem().id('contactSettings').title('Thông báo liên hệ').child(S.document().schemaType('contactSettings').documentId('contact.settings')),
