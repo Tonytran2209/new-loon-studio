@@ -13,7 +13,7 @@
   const clamp = value => Math.max(0, Math.min(1, value));
   const getProgress = () => {
     const rect = section.getBoundingClientRect();
-    return clamp((innerHeight - rect.top) / (innerHeight + rect.height));
+    return clamp((innerHeight - rect.top + 120) / (innerHeight + rect.height));
   };
   let visible = false;
   let target = getProgress();
