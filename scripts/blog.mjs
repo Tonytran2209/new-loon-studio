@@ -34,5 +34,7 @@ export function renderWork(homeHtml,projects,settings,siteUrl){
   doc.querySelectorAll('link[rel="canonical"]').forEach(a=>a.remove())
   const canonical=doc.createElement('link');canonical.rel='canonical';canonical.href=siteUrl+'/work';doc.head.append(canonical)
   applySEO(doc,{title:pageSettings.blog.heading+' — '+(settings.siteName||'Loon Studio'),description:pageSettings.blog.description})
+  root.querySelector('[data-blog-categories]')?.remove()
+  root.querySelectorAll('.studio-blog-card .studio-blog-category').forEach(node=>node.remove())
   return dom.serialize()
 }

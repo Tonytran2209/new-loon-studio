@@ -81,6 +81,7 @@ export function renderArticle(homeHtml,post,siteUrl,allPosts=[],{type='blog'}={}
   const script=doc.createElement('script');script.src='/scripts/post.js?v=1';script.defer=true;doc.body.append(script)
   applySEO(doc,{title:post.seo?.title||post.title+' — Loon Studio',description:post.seo?.description||post.excerpt,shareImage:post.seo?.shareImage||post.coverImage})
   const canonical=doc.createElement('link');canonical.rel='canonical';canonical.href=canonicalUrl;doc.head.append(canonical)
+  if(isWork)doc.querySelectorAll('.studio-post-meta a,.studio-related .studio-blog-category').forEach(node=>node.remove())
   return dom.serialize()
 }
 
