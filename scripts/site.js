@@ -33,7 +33,7 @@ form.addEventListener('submit',async e=>{e.preventDefault();if(sending||sent||!f
  catch(error){contactStatus('Your enquiry was not confirmed.',error.name==='TimeoutError'?'The request timed out. Please retry; your enquiry will not be duplicated.':error.message);submitButton.disabled=false;submitButton.textContent=submitLabel}
  finally{sending=false;form.removeAttribute('aria-busy')}
 });
-$$('input,textarea,select',form).forEach(field=>field.addEventListener('input',()=>{field.setCustomValidity('');if(sent){sent=false;requestId=crypto.randomUUID();submitButton.disabled=false;submitButton.textContent=submitLabel}status.hidden=true}));
+$$('input,textarea,select',form).forEach(field=>field.addEventListener('input',()=>{field.setCustomValidity('');if(!sending){requestId=crypto.randomUUID();sent=false;submitButton.disabled=false;submitButton.textContent=submitLabel}status.hidden=true}));
 submitButton.disabled=false;
 // The user can browse without JavaScript; hide links to dialogs only when unsupported.
 if(!supportsDialog)$$('[data-dialog]').forEach(a=>{a.href='#contact';a.removeAttribute('data-dialog')});
