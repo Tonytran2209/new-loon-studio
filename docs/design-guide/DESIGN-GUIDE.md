@@ -179,7 +179,7 @@ Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-
 
 ## Form Elements
 
-Label nằm trên field; placeholder chỉ là ví dụ. Form liên hệ gửi qua API server, lưu riêng tư trong Sanity và gửi email qua Resend. Design System specimen vẫn là demo cục bộ.
+Label nằm trên field; placeholder chỉ là ví dụ. Form liên hệ dùng mẫu đã Publish trong Sanity (text/email/tel/textarea/select/checkbox), gửi qua API server, lưu riêng tư và gửi email qua Resend. Design System specimen vẫn là demo cục bộ.
 
 | Thành phần | Thông số hiện hành | Hành vi |
 | --- | --- | --- |

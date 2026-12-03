@@ -1,10 +1,12 @@
 import {defineType,defineField} from 'sanity'
 export const contactSettings=defineType({name:'contactSettings',title:'Thông báo liên hệ',type:'document',liveEdit:true,fields:[
+ defineField({name:'forms',title:'Thông báo riêng theo mẫu',description:'Để trống các trường để dùng cấu hình mặc định bên dưới. Email nhận không công khai.',type:'array',of:[{type:'object',fields:[defineField({name:'form',title:'Mẫu form',type:'reference',to:[{type:'contactForm'}],validation:r=>r.required()}),defineField({name:'recipient',title:'Email nhận',type:'string',validation:r=>r.email()}),defineField({name:'subject',title:'Tiêu đề email',type:'string',validation:r=>r.max(200)}),defineField({name:'introduction',title:'Lời mở đầu',type:'text',validation:r=>r.max(1000)})],preview:{select:{title:'form.title',subtitle:'recipient'}}}]}),
  defineField({name:'enabled',title:'Bật nhận liên hệ',type:'boolean',initialValue:true}),
  defineField({name:'recipient',title:'Email nhận thông báo',type:'string',validation:r=>r.required().email()}),
  defineField({name:'subject',title:'Tiêu đề email',type:'string',description:'Hỗ trợ {{name}} và {{service}}.',validation:r=>r.required().max(200)}),
  defineField({name:'introduction',title:'Lời mở đầu email',type:'text',description:'Hỗ trợ {{name}} và {{service}}. Thông tin form được tự động thêm bên dưới.',validation:r=>r.required().max(1000)})],preview:{prepare:()=>({title:'Cấu hình email liên hệ'})}})
 export const contactSubmission=defineType({name:'contactSubmission',title:'Yêu cầu liên hệ',type:'document',liveEdit:true,fields:[
+ defineField({name:'formTitle',title:'Mẫu form',type:'string',readOnly:true}),defineField({name:'formId',type:'string',readOnly:true,hidden:true}),defineField({name:'formVersion',type:'string',readOnly:true,hidden:true}),defineField({name:'answers',title:'Toàn bộ câu trả lời',type:'array',readOnly:true,of:[{type:'object',fields:['name','label','type','value'].map(name=>defineField({name,type:'string'})),preview:{select:{title:'label',subtitle:'value'}}}]}),
  ...['name','email','service'].map(name=>defineField({name,title:{name:'Họ tên',email:'Email',service:'Dịch vụ'}[name],type:'string',readOnly:true})),
  defineField({name:'message',title:'Nội dung',type:'text',readOnly:true}),
  defineField({name:'receivedAt',title:'Thời gian nhận',type:'datetime',readOnly:true}),

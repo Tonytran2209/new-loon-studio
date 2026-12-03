@@ -11,3 +11,11 @@ Confirmation means the enquiry is stored. Email status is separate: sent = provi
 API validates fields and service allowlist, same-site origin, payload size, honeypot; max 5 stored submissions/IP hash/hour. Rate limiting is best effort under simultaneous requests. No raw IP is stored. Identical request IDs cannot overwrite prior submissions. Owner can delete contact records through authenticated Sanity APIs when handling a deletion request.
 
 After changing environment values redeploy production. Never commit token values. Test with a labelled enquiry, confirm private Sanity record + Resend status, then check anonymous Query/Doc APIs do not return the record.
+
+## Form templates
+
+Sanity → **Mẫu form liên hệ** creates, duplicates and publishes form templates. Three starter forms are seeded: Project enquiry, Collaboration, General contact. Fields support text/email/tel/textarea/select/checkbox, labels, placeholders, helper text, required, hidden, order, half/full desktop width and character limits. Keep a visible required `email` field of type email; `name`, `service`, `message` are optional semantic summary keys. Other keys become snapshot answers. Maximum 20 fields, 30 select options; no custom HTML, scripts or CSS.
+
+Choose the published form under **Trang chủ → Banner CTA → Mẫu form sử dụng**. The shared CTA on every page reads this selection. Publish templates/selection; private notification settings use liveEdit and take effect without Publish. Runtime GET `/api/contact` returns an explicit public projection; drafts, private recipients and email templates are never exposed. Form schema changes require the visitor to reload before submitting. Existing submissions retain form ID/title/revision and answer label/value snapshots. Use Yêu cầu theo mẫu form to filter by template. Global request payload limit remains 16 KB.
+
+**Thông báo liên hệ → Thông báo riêng theo mẫu** sets optional recipient, subject and introduction overrides for each form. Empty override values fall back to the defaults. All fields stay in private `contact.settings`. Email sender remains the verified domain. The existing rate limit is shared across forms.

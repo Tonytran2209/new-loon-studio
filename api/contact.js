@@ -1,7 +1,8 @@
-import {submit} from '../server/contact.mjs';
+import {submit,formConfig} from '../server/contact.mjs';
 export default async function handler(req,res){
  res.setHeader('Cache-Control','no-store');
- if(req.method!=='POST'){res.setHeader('Allow','POST');return res.status(405).json({error:'Method not allowed'});}
+ if(req.method==='GET'){try{return res.status(200).json(await formConfig())}catch{return res.status(503).json({error:'Contact form is temporarily unavailable.'})}}
+ if(req.method!=='POST'){res.setHeader('Allow','GET, POST');return res.status(405).json({error:'Method not allowed'});}
  if(!['https://www.loonlab.co','https://loonlab.co'].includes(req.headers.origin))return res.status(403).json({error:'Invalid origin'});
  if(!String(req.headers['content-type']||'').startsWith('application/json'))return res.status(415).json({error:'JSON required'});
  try{
