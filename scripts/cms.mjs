@@ -37,7 +37,7 @@ const carouselScript=doc.createElement('script');carouselScript.src='/scripts/in
 for(const d of [...services,...explorations,...posts])doc.body.insertAdjacentHTML('beforeend',dialogHTML(d));
 repeated(byType('faq'),'#faq details',(el,d)=>{text(q('summary',el),d.question);for(const child of [...el.children])if(child.tagName!=='SUMMARY')child.remove();el.insertAdjacentHTML('beforeend',richText(d.answer))});
 const footerLogo=doc.createElement('img');footerLogo.src='/assets/brand/loon-trademark.svg';footerLogo.alt=settings.siteName||'Loon Studio';footerLogo.width=92;footerLogo.height=92;q('.studio-wordmark').replaceChildren(footerLogo);q('.studio-wordmark').setAttribute('aria-label',settings.siteName+' home');let brand=q('.navbar_brand img');if(settings.logo?.asset){if(!brand){brand=doc.createElement('img');q('.navbar_brand').replaceChildren(brand)}setImage(brand,settings.logo)}if(brand)brand.alt=settings.siteName+' home';text(q('.studio-footer-top>div p'),settings.footerDescription||settings.tagline);text(q('.studio-footer-bottom span'),settings.copyright);setLink(q('.loonlab-nav-cta'),settings.headerCta);
-const nav=all('.navbar-6 a:not(.navbar_brand)');(settings.navigation||[]).forEach((d,i)=>{const index=Number(d.sourceKey?.replace('nav-','')??i),el=nav[index];if(!el)return;const name=q('.navbar_dropdown-list-link-name',el);if(name){text(name,d.label);text(q('.navbar_dropdown-list-link-description',el),d.description);el.href=safeUrl(d.href)}else setLink(el,d)});if(!nav.some(a=>a.getAttribute('href')==='/work')){const blog=nav.find(a=>a.getAttribute('href')==='/blog');if(blog){const item=blog.closest('li')||blog,work=item.cloneNode(true),link=work.matches('a')?work:work.querySelector('a'),name=link.querySelector('.navbar_dropdown-list-link-name'),description=link.querySelector('.navbar_dropdown-list-link-description');link.href='/work';if(name)name.textContent='Work';else link.textContent='Work';if(description)description.textContent='Project stories and case studies';item.after(work)}}
+const nav=all('.navbar-6 a:not(.navbar_brand)');(settings.navigation||[]).forEach((d,i)=>{const index=Number(d.sourceKey?.replace('nav-','')??i),el=nav[index];if(!el)return;const name=q('.navbar_dropdown-list-link-name',el);if(name){text(name,d.label);text(q('.navbar_dropdown-list-link-description',el),d.description);el.href=safeUrl(d.href)}else setLink(el,d)});
 (settings.dropdownLabels||[]).forEach((v,i)=>text(all('.navbar-6 .w-dropdown-toggle .loonlab-navlink')[i],v));
 repeated(settings.footerGroups,'.studio-footer-top>nav',(el,d)=>{text(q('h3',el),d.title);el.setAttribute('aria-label',d.title);all('a',el).forEach(a=>a.remove());for(const v of d.links||[])el.insertAdjacentHTML('beforeend',`<a href="${escape(safeUrl(v.href))}"${v.dialogId?` data-dialog="${escape(v.dialogId)}"`:''}>${escape(v.label)}</a>`)});
 repeated(settings.footerLinks,'.studio-footer-bottom>a',(el,d)=>setLink(el,d));
@@ -45,7 +45,38 @@ if(settings.socialLinks?.length){const group=doc.createElement('nav');group.setA
 for(const page of settings.auxiliaryPages||[]){const d=q('#'+page.sourceKey);if(!d)continue;text(q('h2',d),page.title);const body=q('.studio-dialog-body',d);body.innerHTML=richText(page.body)+(page.cta?`<div class="studio-dialog-end">${ctaHTML(page.cta)}</div>`:'')}
 // Keep former anchors reachable when an editor unpublishes a card, without showing stale content.
 for(const [id,section] of [['brand-service','solutions'],['web-service','solutions'],['motion-service','solutions'],['study-brand','work'],['study-digital','work'],['study-motion','work'],['insight-ai','insights'],['insight-workflow','insights'],['insight-simplicity','insights'],['service-brand-details','solutions'],['service-web-details','solutions'],['service-motion-details','solutions']])if(!doc.getElementById(id)){const anchor=doc.createElement('span');anchor.id=id;anchor.setAttribute('aria-hidden','true');q('#'+section).prepend(anchor)}
-const seo={...(settings.seo||{}),...(home.seo||{})};applySEO(doc,seo);connectBlogNavigation(doc);validateLinks(doc);return{html:dom.serialize(),documents:doc,posts};}
+const featuredSection=q('#featured-work')
+const featuredProjects=['elc','dfetech','commercesyn']
+  .map(slug=>documents.find(d=>d._type==='workProject'&&d.slug?.current===slug))
+  .filter(project=>project&&!project.seo?.noIndex)
+if(featuredProjects.length){
+  q('.studio-grid',featuredSection).innerHTML=featuredProjects.map(project=>{
+    const src=imageUrl(project.coverImage,800)
+    return `<a class="studio-study" href="/work/${escape(project.slug.current)}">
+      ${src?`<div class="studio-study-visual"><img src="${escape(src)}" alt="${escape(project.coverImage.alt)}" width="1200" height="900" loading="lazy" decoding="async"></div>`:''}
+      <h3>${escape(project.title)}</h3>
+    </a>`
+  }).join('')
+}else featuredSection.remove()
+
+connectBlogNavigation(doc)
+const mainNav=q('.navbar-6 ul.navbar_link-group')
+const mainLinks=all(':scope > li > a',mainNav)
+const existingWork=mainLinks.filter(link=>/^\/work\/?$/.test(link.getAttribute('href')))
+const workLink=existingWork[0]
+if(workLink){
+  setLink(workLink,{label:'Work',href:'/work'})
+  for(const duplicate of existingWork.slice(1))duplicate.closest('li').remove()
+}else{
+  const item=doc.createElement('li')
+  item.className='navbar_link-list-item'
+  item.innerHTML='<a class="loonlab-navlink-1 w-nav-link" href="/work">Work</a>'
+  const blogLink=mainLinks.find(link=>link.getAttribute('href')==='/blog')
+  if(blogLink)blogLink.closest('li').before(item)
+  else mainNav.append(item)
+}
+
+const seo={...(settings.seo||{}),...(home.seo||{})};applySEO(doc,seo);validateLinks(doc);return{html:dom.serialize(),documents:doc,posts};}
 export function applySEO(doc,seo={}){if(seo.title)doc.title=seo.title;for(const [selector,value] of [['meta[name="description"]',seo.description],['meta[property="og:title"]',seo.title],['meta[name="twitter:title"]',seo.title],['meta[property="og:description"]',seo.description],['meta[property="twitter:description"]',seo.description]]){const el=doc.querySelector(selector);if(el&&value)el.content=value}if(seo.shareImage){const src=imageUrl(seo.shareImage);for(const property of ['og:image','twitter:image']){let m=doc.querySelector(`meta[property="${property}"]`);if(!m){m=doc.createElement('meta');m.setAttribute('property',property);doc.head.append(m)}m.content=src}}}
 export function validateLinks(doc){const missing=[...doc.querySelectorAll('a[href^="#"]')].map(e=>e.getAttribute('href').slice(1)).filter(id=>id&&!doc.getElementById(id));if(missing.length)throw Error('Broken content anchors: '+[...new Set(missing)].join(', '));for(const a of doc.querySelectorAll('.studio-service-cta'))if(!a.getAttribute('aria-label')?.includes(a.textContent.trim()))throw Error('Service accessible name mismatch')}
 export function renderArticle(homeHtml,post,siteUrl,allPosts=[],{type='blog'}={}){
