@@ -16,8 +16,26 @@ const settings=documents.find(d=>d._type==='siteSettings')||{},home=documents.fi
 const siteUrl=normalizeSiteUrl(settings.siteUrl||process.env.SITE_URL||'https://www.loonlab.co')
 if(settings.siteUrl&&process.env.SITE_URL&&normalizeSiteUrl(settings.siteUrl)!==normalizeSiteUrl(process.env.SITE_URL))throw Error('Sanity siteUrl and SITE_URL must match')
 const preview=process.env.VERCEL_ENV==='preview'
+const measurementId=process.env.VERCEL_ENV==='production' ? (process.env.GA4_MEASUREMENT_ID ?? 'G-JT4B5BQT4J').trim() : ''
+if(measurementId&&!/^G-[A-Z0-9]+$/.test(measurementId))throw Error('Invalid GA4_MEASUREMENT_ID')
 const seoHTML=(html,path,seo,post)=>finalizeSEO(html,{siteUrl,path,settings,seo,post,noIndex:preview||path==='/design-system'})
-const template=await readFile(path.join(root,'templates/index.html'),'utf8'),{html,posts}=renderHomepage(template,documents),workProjects=documents.filter(d=>d._type==='workProject')
+let template=await readFile(path.join(root,'templates/index.html'),'utf8')
+if(measurementId){
+ const marker='<!-- GA4 with cookie consent -->'
+ if(!template.includes(marker))throw Error('Missing GA4 template marker')
+ template=template.replace(marker,`<script async src="https://cdn.iubenda.com/cs/iubenda_cs.js" charset="UTF-8"></script>
+<script type="text/plain" class="_iub_cs_activate" data-iub-purposes="4">
+window.dataLayer=window.dataLayer||[];
+function gtag(){window.dataLayer.push(arguments);}
+gtag('js',new Date());
+gtag('config','${measurementId}',{allow_google_signals:false,allow_ad_personalization_signals:false});
+const googleTag=document.createElement('script');
+googleTag.async=true;
+googleTag.src='https://www.googletagmanager.com/gtag/js?id=${measurementId}';
+document.head.append(googleTag);
+</script>`)
+}
+const {html,posts}=renderHomepage(template,documents),workProjects=documents.filter(d=>d._type==='workProject')
 const dist=path.join(root,'dist');await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true})
 // Explicit allowlist ensures Studio source, credentials and migration backups never enter the public build.
 for(const name of ['assets','styles','scripts','cdn.prod.website-files.com','cdnjs.cloudflare.com','d3e54v103j8qbb.cloudfront.net'])await cp(path.join(root,name),path.join(dist,name),{recursive:true,filter:source=>name!=='scripts'||source===path.join(root,'scripts')||source.endsWith('.js')})
