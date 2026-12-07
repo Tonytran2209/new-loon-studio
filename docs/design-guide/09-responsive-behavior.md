@@ -19,6 +19,7 @@ Breakpoint dựa trên code hiện hành: 991, 767, 600, 479 và 420px. Không t
 - QA tối thiểu: 375/390, 768, 991/992, 1024, 1440 và màn hình rộng 1920px; thử zoom 200% và text dài. Đây là ma trận kiểm tra, không phải các breakpoint CSS mới.
 - Không crop mặt người để ép ảnh ngang; leadership luôn 3:4. Logo contain, lưới đổi số cột.
 - Carousel phải hỗ trợ nút điều hướng và scroll native; không giữ danh sách blog cố định ba bài.
+- Canvas tương tác ở hero trang chủ cao 480–760px trên desktop, 380–540px trên tablet và 300–470px trên mobile. Khung ngoài bám theo canvas, thao tác vuốt dọc vẫn cuộn trang.
 - Tôn trọng reduced motion: bỏ zoom/transform không thiết yếu; canvas dùng fallback tĩnh. Không tuyên bố WCAG compliant nếu chưa audit đầy đủ.
 
 ### Nguồn triển khai

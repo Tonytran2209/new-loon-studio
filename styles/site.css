@@ -150,10 +150,13 @@ html{scrollbar-gutter:stable}
 #process iframe.studio-scalability-motion{display:block;width:100%;height:auto;aspect-ratio:776/804;border:0;background:transparent;overflow:hidden}
 
 /* Shared pixel-fluid surfaces, with local input that never blocks form controls. */
-.studio-hero-fluid{position:relative;width:100%;aspect-ratio:4858/2763;overflow:hidden;border-radius:10px;background:#e3edfc;touch-action:pan-y}
+.studio-hero-fluid{position:relative;width:100%;overflow:hidden;border-radius:10px;background:#e3edfc;touch-action:pan-y}
 [data-pixel-fluid]{display:block;width:100%;height:100%;background:#e3edfc}
 .studio-hero-fluid canvas{position:absolute;inset:0}.studio-contact-art canvas{position:absolute;inset:0;pointer-events:none}.studio-contact{background:#e3edfc}
-#top .div-block-32142222375,#top .loonlab-visual-content{width:100%;min-width:0}#top .studio-hero-fluid{flex:none;width:100%;min-width:0}
+#top .div-block-32142222375,#top .loonlab-visual-content{width:100%;min-width:0}#top .loonlab-visual-content{height:auto}
+#top .studio-hero-fluid{flex:none;width:100%;min-width:0;height:clamp(480px,44vw,760px)}
+@media(max-width:991px){#top .studio-hero-fluid{height:clamp(380px,61vw,540px)}}
+@media(max-width:767px){#top .studio-hero-fluid{height:clamp(300px,min(86vw,65svh),470px)}}
 
 /* CTA focus: subdued peripheral motion and fully opaque reading surfaces. */
 .studio-contact .studio-contact-art{opacity:.7;transition:opacity .35s ease}
@@ -218,8 +221,8 @@ html{scrollbar-gutter:stable}
 @media(pointer:coarse){.studio-sand-heading{touch-action:pan-y}.studio-sand-canvas{left:-220px;top:-220px}}
 
 /* Keep fluid art substantial on small screens without increasing solver workload. */
-@media(max-width:1024px){#top .studio-hero-fluid{aspect-ratio:16/10}#top [data-glow-fluid]{filter:blur(16px) saturate(1.12)}}
-@media(max-width:600px){#top .studio-hero-fluid{aspect-ratio:4/3;border-radius:10px}#top [data-glow-fluid]{filter:blur(12px) saturate(1.1)}#top .studio-fluid-grain{opacity:.11}}
+@media(max-width:1024px){#top [data-glow-fluid]{filter:blur(16px) saturate(1.12)}}
+@media(max-width:600px){#top [data-glow-fluid]{filter:blur(12px) saturate(1.1)}#top .studio-fluid-grain{opacity:.11}}
 
 /* Consistent, reversible hover transitions; never animate layout dimensions. */
 :root{--studio-control-ease:cubic-bezier(.22,.61,.36,1);--studio-control-time:280ms}
