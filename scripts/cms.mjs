@@ -46,7 +46,7 @@ for(const page of settings.auxiliaryPages||[]){const d=q('#'+page.sourceKey);if(
 // Keep former anchors reachable when an editor unpublishes a card, without showing stale content.
 for(const [id,section] of [['brand-service','solutions'],['web-service','solutions'],['motion-service','solutions'],['study-brand','work'],['study-digital','work'],['study-motion','work'],['insight-ai','insights'],['insight-workflow','insights'],['insight-simplicity','insights'],['service-brand-details','solutions'],['service-web-details','solutions'],['service-motion-details','solutions']])if(!doc.getElementById(id)){const anchor=doc.createElement('span');anchor.id=id;anchor.setAttribute('aria-hidden','true');q('#'+section).prepend(anchor)}
 const featuredSection=q('#featured-work')
-const featuredProjects=['undp-van-long','elc','dfetech','commercesyn']
+const featuredProjects=['undp-van-long','elc','dfetech']
   .map(slug=>documents.find(d=>d._type==='workProject'&&d.slug?.current===slug))
   .filter(project=>project&&!project.seo?.noIndex)
 if(featuredProjects.length){
