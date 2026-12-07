@@ -333,7 +333,6 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
   overflow: hidden;
 }
 .studio-article-page.studio-van-long .studio-post-cover {
-  max-width: 960px;
   aspect-ratio: auto;
 }
 .studio-article-page.studio-van-long .studio-post-cover img,
