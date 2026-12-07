@@ -324,3 +324,28 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 .studio-blog-header h1.studio-page-title,.studio-article-page .studio-post-header h1.studio-page-title,.studio-about-intro h1.studio-page-title{font-size:clamp(2.25rem,4.6vw,3.625rem);font-weight:500;line-height:1.1;letter-spacing:-.028em}
 
 .studio-work .studio-blog-header>p{max-width:min(100%,48rem)}
+
+.studio-van-long .studio-post-cover,
+.studio-van-long .studio-project-visual-frame {
+  background: var(--studio-surface);
+  border: 1px solid var(--studio-line);
+  border-radius: var(--studio-radius);
+  overflow: hidden;
+}
+.studio-article-page.studio-van-long .studio-post-cover {
+  max-width: 960px;
+  aspect-ratio: auto;
+}
+.studio-article-page.studio-van-long .studio-post-cover img,
+.studio-van-long .studio-project-visual-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 0;
+}
+.studio-van-long .studio-project-visual { margin: 24px 0 32px; }
+.studio-van-long .studio-project-visual-long .studio-project-visual-frame {
+  max-height: min(75svh, 640px);
+}
+.studio-van-long .studio-article-body .studio-project-visual-action { margin: 12px 0 0; }
+.studio-van-long .studio-project-visual-action a { text-decoration: none; }

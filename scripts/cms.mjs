@@ -1,9 +1,25 @@
 import {JSDOM} from 'jsdom'
 export const escape = value => String(value ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 export function safeUrl(value, fallback='#contact') {if(typeof value!=='string'||/[\u0000-\u0020\\]/.test(value))return fallback;return /^(https?:\/\/|mailto:|tel:|\/(?!\/)|#)/i.test(value)?value:fallback}
-export function richText(blocks=[]) {let out='',list=null;const close=()=>{if(list){out+=`</${list}>`;list=null}};for(const b of blocks){if(b._type==='image'){close();out+=imageMarkup(b);continue}if(b._type!=='block')continue;let text=(b.children||[]).map(span=>{let t=escape(span.text).replace(/\n/g,'<br>');for(const mark of span.marks||[]){if(mark==='strong')t=`<strong>${t}</strong>`;else if(mark==='em')t=`<em>${t}</em>`;else{const a=b.markDefs?.find(d=>d._key===mark&&d._type==='link');if(a)t=`<a href="${escape(safeUrl(a.href))}">${t}</a>`}}return t}).join('');const next=b.listItem==='bullet'?'ul':b.listItem==='number'?'ol':null;if(next!==list){close();if(next){list=next;out+=`<${list}>`}}if(next)out+=`<li>${text}</li>`;else{const tag=['h2','h3','blockquote'].includes(b.style)?b.style:'p';out+=`<${tag}>${text}</${tag}>`}}close();return out}
+export function richText(blocks=[],projectImages=false) {let out='',list=null;const close=()=>{if(list){out+=`</${list}>`;list=null}};for(const b of blocks){if(b._type==='image'){close();out+=projectImages?projectImageMarkup(b):imageMarkup(b);continue}if(b._type!=='block')continue;let text=(b.children||[]).map(span=>{let t=escape(span.text).replace(/\n/g,'<br>');for(const mark of span.marks||[]){if(mark==='strong')t=`<strong>${t}</strong>`;else if(mark==='em')t=`<em>${t}</em>`;else{const a=b.markDefs?.find(d=>d._key===mark&&d._type==='link');if(a)t=`<a href="${escape(safeUrl(a.href))}">${t}</a>`}}return t}).join('');const next=b.listItem==='bullet'?'ul':b.listItem==='number'?'ol':null;if(next!==list){close();if(next){list=next;out+=`<${list}>`}}if(next)out+=`<li>${text}</li>`;else{const tag=['h2','h3','blockquote'].includes(b.style)?b.style:'p';out+=`<${tag}>${text}</${tag}>`}}close();return out}
 export function imageUrl(image,width=1200){const url=image?.asset?.url;if(!url)return image?.localImage||'';const u=new URL(url);if(u.hostname!=='cdn.sanity.io')throw Error('Unexpected image host');u.searchParams.set('w',String(width));u.searchParams.set('fit','max');u.searchParams.set('auto','format');if(image.crop){const m=image.asset.metadata?.dimensions;if(m){const c=image.crop;u.searchParams.set('rect',[Math.round(c.left*m.width),Math.round(c.top*m.height),Math.max(1,Math.round((1-c.left-c.right)*m.width)),Math.max(1,Math.round((1-c.top-c.bottom)*m.height))].join(','))}}return u.href}
 function imageMarkup(image){const src=imageUrl(image);return src?`<figure><img src="${escape(src)}" alt="${escape(image.alt)}" loading="lazy">${image.caption?`<figcaption>${escape(image.caption)}</figcaption>`:''}</figure>`:''}
+function projectImageMarkup(image){
+  const src=imageUrl(image)
+  if(!src)return ''
+  const {width,height}=image.asset?.metadata?.dimensions||{}
+  const dimensions=width&&height?` width="${width}" height="${height}"`:''
+  const long=height>width*2
+  const widths=[480,800,1200].filter(size=>!width||size<=width)
+  const sources=widths.map(size=>`${escape(imageUrl(image,size))} ${size}w`).join(', ')
+  const responsive=sources?` srcset="${sources}" sizes="(max-width: 767px) calc(100vw - 48px), 720px"`:''
+  const caption=image.caption?`<figcaption>${escape(image.caption)}</figcaption>`:''
+  return `<figure class="studio-project-visual${long?' studio-project-visual-long':''}">
+    <div class="studio-project-visual-frame"><img src="${escape(src)}"${responsive}${dimensions} alt="${escape(image.alt)}" loading="lazy" decoding="async"></div>
+    ${long?`<p class="studio-project-visual-action"><a class="studio-button secondary" href="${escape(imageUrl(image,width))}">View full image</a></p>`:''}
+    ${caption}
+  </figure>`
+}
 const closeSvg='<svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/></svg>'
 const dialogId=d=>d.sourceKey||`${d._type}-${d._id}`
 function ctaHTML(cta,fallback='Start a project'){return `<a class="studio-button" href="${escape(safeUrl(cta?.href))}"${cta?.dialogId?` data-dialog="${escape(cta.dialogId)}"`:''}${cta?.serviceValue?` data-service="${escape(cta.serviceValue)}"`:''}>${escape(cta?.label||fallback)}</a>`}
@@ -82,6 +98,7 @@ export function validateLinks(doc){const missing=[...doc.querySelectorAll('a[hre
 export function renderArticle(homeHtml,post,siteUrl,allPosts=[],{type='blog'}={}){
   const dom=new JSDOM(homeHtml),doc=dom.window.document,main=doc.querySelector('main'),contact=doc.querySelector('#contact').cloneNode(true)
   const isWork=type==='work',archivePath=isWork?'/work':'/blog',articlePath=isWork?'/work/':'/insights/'
+  const projectImages=isWork&&post.slug.current==='undp-van-long'
   const canonicalUrl=siteUrl+articlePath+post.slug.current
   const validDate=post.publishedAt&&!Number.isNaN(Date.parse(post.publishedAt))
   const dateLabel=validDate?new Date(post.publishedAt).toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric',timeZone:'UTC'}):''
@@ -91,15 +108,15 @@ export function renderArticle(homeHtml,post,siteUrl,allPosts=[],{type='blog'}={}
   // Existing imports use the opening paragraph as their excerpt; show that copy once in the hero.
   if(post.excerpt&&blocks[0]?._type==='block'&&normalize(blocks[0].children?.map(s=>s.text||'').join(''))===normalize(post.excerpt))blocks=blocks.slice(1)
   if(!blocks.some(b=>b.style==='h2'))blocks=blocks.map(b=>b.style==='h3'?{...b,style:'h2'}:b)
-  const bodyDoc=new JSDOM('<div class="studio-article-body">'+richText(blocks)+'</div>').window.document
+  const bodyDoc=new JSDOM('<div class="studio-article-body">'+richText(blocks,projectImages)+'</div>').window.document
   const body=bodyDoc.querySelector('.studio-article-body'),used=new Set(),headings=[]
   for(const h of body.querySelectorAll('h2,h3')){const base=h.textContent.normalize('NFKD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'section';let id=base,n=2;while(used.has(id))id=base+'-'+n++;used.add(id);h.id='post-'+id;headings.push({id:h.id,title:h.textContent,level:h.tagName})}
   const toc=headings.length?`<aside class="studio-post-aside"><details class="studio-post-toc" open><summary>On this page</summary><nav aria-label="Article contents">${headings.map(h=>`<a href="#${escape(h.id)}"${h.level==='H3'?' class="studio-post-toc-sub"':''}>${escape(h.title)}</a>`).join('')}</nav></details></aside>`:''
   const shareIcon='<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" aria-hidden="true"><path d="m10 13 4-4M8 16l-1 1a4 4 0 0 1-6-6l5-5a4 4 0 0 1 6 0m0 12a4 4 0 0 0 6 0l5-5a4 4 0 0 0-6-6l-1 1" transform="translate(1 0) scale(.9)"/></svg>'
-  const image=post.coverImage,src=imageUrl(image,1600),cover=src?`<figure class="studio-post-cover"><img src="${escape(src)}" srcset="${[480,800,1200,1600].map(w=>`${escape(imageUrl(image,w))} ${w}w`).join(', ')}" sizes="(max-width: 767px) calc(100vw - 40px), min(1080px, 90vw)" width="1200" height="675" alt="${escape(image?.alt||'')}" loading="eager" fetchpriority="high" decoding="async"></figure>`:''
+  const image=post.coverImage,src=imageUrl(image,1600),cover=src?`<figure class="studio-post-cover"><img src="${escape(src)}" srcset="${[480,800,1200,1600].map(w=>`${escape(imageUrl(image,w))} ${w}w`).join(', ')}" sizes="(max-width: 767px) calc(100vw - 40px), ${projectImages?'min(960px, calc(100vw - 40px))':'min(1080px, 90vw)'}" width="1200" height="${projectImages?900:675}" alt="${escape(image?.alt||'')}" loading="eager" fetchpriority="high" decoding="async"></figure>`:''
   const byline=isWork?'<span>Project</span>':`${post.author?`<span>By ${escape(post.author)}</span>`:''}<span>${minutes} min read</span>`
   main.replaceChildren();main.classList.add('studio-post-main');doc.documentElement.classList.add('studio-reading-page')
-  const article=doc.createElement('article');article.className='studio-article-page';article.id='article';article.setAttribute('aria-labelledby','post-title')
+  const article=doc.createElement('article');article.className='studio-article-page';if(projectImages)article.classList.add('studio-van-long');article.id='article';article.setAttribute('aria-labelledby','post-title')
   article.innerHTML=`<div class="studio-container"><header class="studio-post-header"><div class="studio-post-meta">${validDate?`<time datetime="${escape(post.publishedAt)}">${escape(dateLabel)}</time>`:''}<a href="${archivePath}?category=${encodeURIComponent(category)}">${escape(category)}</a></div><h1 class="studio-page-title" id="post-title">${escape(post.title)}</h1>${post.excerpt?`<p class="studio-post-deck">${escape(post.excerpt)}</p>`:''}</header><div class="studio-post-tools"><div class="studio-post-byline">${byline}</div><div class="studio-post-share"><button type="button" class="studio-button secondary studio-post-share-button" data-article-share>${shareIcon}<span>Share</span></button><span class="studio-post-share-status" role="status" aria-live="polite" data-share-status></span><input type="text" class="studio-post-share-url" readonly aria-label="${isWork?'Project':'Article'} link" data-share-url hidden></div></div>${cover}<div class="studio-post-reading${headings.length?'':' studio-post-no-toc'}">${toc}<div class="studio-post-content">${body.outerHTML}<div class="studio-post-back"><a class="studio-inline-link" href="${archivePath}">${isWork?'Back to all projects':'Back to all insights'}</a></div></div></div></div>`
   main.append(article)
   const related=allPosts.filter(p=>p._id!==post._id&&p.slug.current!==post.slug.current).sort((a,b)=>Number(b.category===category)-Number(a.category===category)||(Date.parse(b.publishedAt||b._createdAt)||0)-(Date.parse(a.publishedAt||a._createdAt)||0)).slice(0,3)
