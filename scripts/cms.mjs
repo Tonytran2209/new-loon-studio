@@ -62,15 +62,19 @@ for(const page of settings.auxiliaryPages||[]){const d=q('#'+page.sourceKey);if(
 // Keep former anchors reachable when an editor unpublishes a card, without showing stale content.
 for(const [id,section] of [['brand-service','solutions'],['web-service','solutions'],['motion-service','solutions'],['study-brand','work'],['study-digital','work'],['study-motion','work'],['insight-ai','insights'],['insight-workflow','insights'],['insight-simplicity','insights'],['service-brand-details','solutions'],['service-web-details','solutions'],['service-motion-details','solutions']])if(!doc.getElementById(id)){const anchor=doc.createElement('span');anchor.id=id;anchor.setAttribute('aria-hidden','true');q('#'+section).prepend(anchor)}
 const featuredSection=q('#featured-work')
-const featuredProjects=['undp-van-long','elc','dfetech']
-  .map(slug=>documents.find(d=>d._type==='workProject'&&d.slug?.current===slug))
-  .filter(project=>project&&!project.seo?.noIndex)
+const featuredProjects=[
+  ['undp-van-long','Brand design, UX and website development for the Van Long community tourism project.'],
+  ['elc','Website audit, UX design and development for English Language Company, a language school with operations in Australia and Malaysia.'],
+  ['dfetech','Copywriting, UX design and a Framer website that makes engineering services easier to explore.'],
+].map(([slug,summary])=>({project:documents.find(d=>d._type==='workProject'&&d.slug?.current===slug),summary}))
+  .filter(({project})=>project&&!project.seo?.noIndex)
 if(featuredProjects.length){
-  q('.studio-grid',featuredSection).innerHTML=featuredProjects.map(project=>{
+  q('.studio-grid',featuredSection).innerHTML=featuredProjects.map(({project,summary})=>{
     const src=imageUrl(project.coverImage,800)
     return `<a class="studio-study" href="/work/${escape(project.slug.current)}">
       ${src?`<div class="studio-study-visual"><img src="${escape(src)}" alt="${escape(project.coverImage.alt)}" width="1200" height="900" loading="lazy" decoding="async"></div>`:''}
-      <h3>${escape(project.title)}</h3>
+      <div><h3>${escape(project.title)}</h3><p>${escape(summary)}</p></div>
+      <span class="studio-inline-link">View project</span>
     </a>`
   }).join('')
 }else featuredSection.remove()
