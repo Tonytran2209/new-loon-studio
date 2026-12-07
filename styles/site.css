@@ -293,7 +293,10 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
 
 /* One content rail shared by navigation, About sections and footer. */
 .navbar_main-container,.studio-about-hero,.studio-about-main .studio-container,.studio-footer .studio-container{width:100%;max-width:var(--studio-max);margin-left:auto;margin-right:auto;padding-left:var(--studio-page-gutter);padding-right:var(--studio-page-gutter)}
-@media(max-width:991px){:root{--studio-page-gutter:20px}}
+@media(max-width:991px){
+ :root{--studio-page-gutter:20px}
+ .navbar_main-container .navbar_menu-button{padding-right:0}
+}
 
 /* Supplied light-loop canvas replaces the team photo and sand interaction. */
 .studio-about-light-loop{position:relative;aspect-ratio:16/10;width:100%;overflow:hidden;border-radius:var(--studio-radius);background:#146ef5}.studio-about-light-loop iframe{position:absolute;inset:0;width:100%;height:100%;display:block;border:0}.studio-about-intro .studio-about-context{font-size:.875rem;line-height:1.6;max-width:520px;color:var(--studio-muted)}
