@@ -23,6 +23,6 @@ Một hình dạng control xuyên suốt: chữ nhật bo 10px, cao 44px. Primar
 
 ### Nguồn triển khai
 
-styles/site.css: Button contract, .studio-study-plus, .studio-blog-tools
+styles/site.css: Button contract, .studio-button-icon, .studio-study-plus, .studio-blog-control
 
 Cập nhật: 02/12/2026 · [Trang Design System](https://www.loonlab.co/design-system#button-variants) · [Mục lục](README.md)

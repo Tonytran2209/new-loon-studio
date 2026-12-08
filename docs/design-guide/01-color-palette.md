@@ -17,7 +17,7 @@ Nền trắng, chữ trung tính và xanh hành động. Gradient nằm trong vi
 | Secondary control · secondary background | #F1F1F1 | Nút phụ, nút đóng và bộ lọc. |
 | Control ink · secondary foreground | #333333 | Nhãn của secondary control. |
 | Field border · field border | #D4D8E1 | Viền input, select và textarea. |
-| Selected blue · selected control | #E7F0FF | Nền bộ chuyển chế độ Blog khi được chọn. |
+| Selected blue · --studio-selected-blue | #E7F0FF | Nền bộ chuyển chế độ Blog khi được chọn. |
 
 ### Quy tắc sử dụng
 
