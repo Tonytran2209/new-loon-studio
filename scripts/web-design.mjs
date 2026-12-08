@@ -118,6 +118,6 @@ export function renderWebDesign(homeHtml, service) {
     if (/^\/scripts\/(hero-sand|entrance|vision-motion|insights-carousel)\.js\b/.test(script.getAttribute('src') || '') ||
       script.textContent.includes('studio-sand-pending')) script.remove()
   }
-  doc.querySelector('link[href^="/styles/site.css"]').href = '/styles/site.css?v=web-service-deliverables'
+  doc.querySelector('link[href^="/styles/site.css"]').href = '/styles/site.css?v=20261208-process-layout'
   return dom.serialize()
 }

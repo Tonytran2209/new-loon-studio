@@ -30,14 +30,15 @@ html{font-size:16px!important;scroll-behavior:auto;scroll-padding-top:88px}body{
  #process{padding-inline:var(--studio-page-gutter)}
  #process .tabs-menu-7{display:grid;grid-template-columns:repeat(3,minmax(0,auto));place-items:stretch;justify-content:stretch;padding:0}
  #process .tabs-menu-7 .w-tab-link{height:auto;min-width:0;text-align:center;overflow-wrap:anywhere}
+ #process .tab-content{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:32px;max-width:none}
+ #process .content-side{max-width:none}
 }
 @media(max-width:479px){
  #process .tabs-menu-7 .w-tab-link{padding-inline:8px}
 }
 @media(max-width:767px){
- #process .tab-content{grid-template-columns:minmax(0,1fr);gap:24px;max-width:560px}
+ #process .tab-content{grid-template-columns:minmax(0,1fr);gap:24px}
  #process .visual-side{max-width:264px}
- #process .content-side{max-width:none}
  #process .studio-process{margin-top:32px}
 }
 
