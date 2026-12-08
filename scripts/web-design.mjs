@@ -13,11 +13,20 @@ const deliverableIcons = {
   'Design systems, accessibility and handoff': '<path d="m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5"/>',
 }
 const defaultIcon = '<rect x="4" y="4" width="16" height="16" rx="2"/><path d="m8 12 3 3 5-6"/>'
-const deliverableDetails = {
-  'Website strategy and information architecture': 'Define key visitor journeys, structure the pages and plan what each page needs to communicate.',
-  'Interface design and responsive development': 'Design and build layouts that adapt across screen sizes, with clear navigation and consistent components.',
-  'Design systems, accessibility and handoff': 'Document the component system, check key accessibility requirements and prepare your team to take over.',
-}
+const deliverableDetails = new Map([
+  ['Website strategy and information architecture', {
+    description: 'Define key visitor journeys, structure the pages and plan what each page needs to communicate.',
+    image: 'strategy', alt: 'Illustrated website planning workspace with a sitemap and content notes',
+  }],
+  ['Interface design and responsive development', {
+    description: 'Design and build layouts that adapt across screen sizes, with clear navigation and consistent components.',
+    image: 'responsive', alt: 'One website layout illustrated in a desktop browser and on a phone',
+  }],
+  ['Design systems, accessibility and handoff', {
+    description: 'Document the component system, check key accessibility requirements and prepare your team to take over.',
+    image: 'handoff', alt: 'Illustrated component library showing controls, states and a color palette',
+  }],
+])
 const webQuestions = [
   ['How do we choose a platform or CMS?', 'We look at who will edit the site, what they need to publish, and which integrations or hosting requirements are part of the brief. That helps narrow the choice before development.'],
   ['What happens to existing pages and URLs in a redesign?', 'We review the pages you need to keep and flag addresses that are likely to change. When migration is in scope, the URL map and redirects are part of the launch plan.'],
@@ -37,7 +46,7 @@ export function renderWebDesign(homeHtml, service) {
   const description = service?.summary?.trim() || 'Loon Studio brings content, interface design and responsive development together.'
   const ctaHref = escape(safeUrl(service?.cta?.href, '#contact'))
   const ctaLabel = escape(service?.cta?.label?.trim() || 'Start a web brief')
-  const deliverables = (service?.deliverables || []).filter(item => item.trim())
+  const deliverables = (service?.deliverables || []).map(item => item.trim()).filter(Boolean)
 
   main.classList.add('studio-web-service')
   main.innerHTML = `
@@ -59,14 +68,17 @@ export function renderWebDesign(homeHtml, service) {
           <h2 id="web-deliverables-title">What we deliver</h2>
           ${richText(service.body)}
         </div>
-        <ul class="studio-grid">${deliverables.map(item => `
-          <li class="studio-about-principle">
-            <div class="studio-about-principle-heading">
-              <svg class="studio-about-principle-icon" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Object.hasOwn(deliverableIcons, item) ? deliverableIcons[item] : defaultIcon}</svg>
+        <ul class="studio-web-delivery-rows" role="list">${deliverables.map(item => {
+          const detail = deliverableDetails.get(item)
+          return `<li class="studio-web-delivery-row">
+            <div class="studio-web-delivery-copy">
+              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${Object.hasOwn(deliverableIcons, item) ? deliverableIcons[item] : defaultIcon}</svg>
               <h3>${escape(item)}</h3>
+              ${detail ? `<p>${escape(detail.description)}</p>` : ''}
             </div>
-            ${Object.hasOwn(deliverableDetails, item) ? `<p>${escape(deliverableDetails[item])}</p>` : ''}
-          </li>`).join('')}</ul>
+            ${detail ? `<img class="studio-web-delivery-image" src="/assets/services/web-deliver-${detail.image}.jpg" alt="${escape(detail.alt)}" width="1672" height="941" loading="lazy" decoding="async">` : ''}
+          </li>`
+        }).join('')}</ul>
       </div>
     </section>` : ''}`
 
@@ -106,6 +118,6 @@ export function renderWebDesign(homeHtml, service) {
     if (/^\/scripts\/(hero-sand|entrance|vision-motion|insights-carousel)\.js\b/.test(script.getAttribute('src') || '') ||
       script.textContent.includes('studio-sand-pending')) script.remove()
   }
-  doc.querySelector('link[href^="/styles/site.css"]').href = '/styles/site.css?v=web-service-accessibility'
+  doc.querySelector('link[href^="/styles/site.css"]').href = '/styles/site.css?v=web-service-deliverables'
   return dom.serialize()
 }
