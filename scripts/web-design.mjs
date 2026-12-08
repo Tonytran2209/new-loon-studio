@@ -51,7 +51,7 @@ export function renderWebDesign(homeHtml, service) {
   main.classList.add('studio-web-service')
   main.innerHTML = `
     <section class="studio-section studio-web-service-hero" aria-labelledby="web-design-title">
-      <iframe class="studio-web-service-art" src="/assets/motion/web-pixel-fluid.html" title="Pixel Fluid background" aria-hidden="true" tabindex="-1" sandbox="allow-scripts"></iframe>
+      <iframe class="studio-web-service-art" src="/assets/motion/web-pixel-fluid.html?v=gradient" title="Pixel Fluid background" aria-hidden="true" tabindex="-1" sandbox="allow-scripts"></iframe>
       <div class="studio-container studio-web-service-intro">
         <a class="studio-inline-link" href="/#solutions">Solutions</a>
         <h1 class="studio-page-title" id="web-design-title">${escape(headline)}</h1>
@@ -82,24 +82,8 @@ export function renderWebDesign(homeHtml, service) {
       </div>
     </section>` : ''}`
 
-  if (work) {
-    work.querySelector('h2').textContent = 'Selected web projects'
-    work.querySelector('.studio-grid').classList.add('studio-web-service-cases')
-    for (const link of work.querySelectorAll('.studio-study')) {
-      const copy = link.querySelector('h3').parentElement
-      copy.classList.add('studio-web-service-case-copy')
-      copy.append(link.querySelector('.studio-inline-link'))
-      const image = link.querySelector('img')
-      if (image?.src.startsWith('https://cdn.sanity.io/')) {
-        const src = new URL(image.src)
-        image.srcset = [480, 800, 1200].map(width => {
-          src.searchParams.set('w', width)
-          return `${src.href} ${width}w`
-        }).join(', ')
-        image.sizes = '(max-width: 767px) calc(100vw - 40px), (min-width: 1440px) 810px, 58vw'
-      }
-    }
-  }
+  if (work) work.querySelector('h2').textContent = 'Selected web projects'
+  process?.querySelector('.studio-process')?.remove()
   if (faq) {
     faq.querySelector('h2').textContent = 'Web design & development FAQs'
     faq.querySelector('.studio-faq').insertAdjacentHTML('afterbegin', questions.filter(item => item.question?.trim() && item.answer?.trim()).map(({question, answer}) =>
@@ -118,6 +102,5 @@ export function renderWebDesign(homeHtml, service) {
     if (/^\/scripts\/(hero-sand|entrance|vision-motion|insights-carousel)\.js\b/.test(script.getAttribute('src') || '') ||
       script.textContent.includes('studio-sand-pending')) script.remove()
   }
-  doc.querySelector('link[href^="/styles/site.css"]').href = '/styles/site.css?v=20261208-process-layout'
   return dom.serialize()
 }

@@ -15,7 +15,7 @@ export function finalizeSEO(html,{siteUrl,path='/',settings={},seo={},post,noInd
  for(const [key,value] of Object.entries({'twitter:card':'summary_large_image','twitter:title':title,'twitter:description':description,'twitter:image':share,'twitter:image:alt':image?.alt||'Loon Studio — brand, web and motion'}))meta(key,value)
  const validDate=v=>typeof v==='string'&&!Number.isNaN(Date.parse(v))?new Date(v).toISOString():undefined
  for(const [key,value] of Object.entries({'article:published_time':post?validDate(post.publishedAt):undefined,'article:modified_time':post?validDate(post._updatedAt):undefined}))meta(key,value,true)
- for(const x of doc.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]'))x.remove();const icon=doc.createElement('link');icon.rel='icon';icon.type='image/svg+xml';icon.href='/assets/brand/loon-trademark.svg';doc.head.append(icon)
+ for(const x of doc.querySelectorAll('link[rel="icon"],link[rel="shortcut icon"]'))x.remove();const icon=doc.createElement('link');icon.rel='icon';icon.type='image/svg+xml';icon.href='/assets/brand/loon-favicon.svg';doc.head.append(icon)
  // Replace inherited JSON-LD instead of leaking homepage entities onto article pages.
  doc.querySelectorAll('script[type="application/ld+json"]').forEach(x=>x.remove())
  const organization={'@type':'Organization','@id':siteUrl+'/#organization',name,url:siteUrl+'/',logo:{'@type':'ImageObject',url:siteUrl+'/assets/brand/loon-trademark.svg'}}

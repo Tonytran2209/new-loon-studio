@@ -20,7 +20,7 @@ Inter là font chính, phục vụ từ assets/fonts/fonts.css. Phân cấp dự
 
 - Mỗi trang một H1; H2 cho section, H3 cho component. Blog, bài viết, Work và About dùng chung .studio-page-title; H1 homepage giữ cấu hình hero riêng.
 - Root hiện là 16px !important; đây là hiện trạng của site, không phải khuyến nghị chặn cỡ chữ người dùng. Kiểm tra zoom 200% và dùng rem cho nội dung mới.
-- Text phải wrap theo khung; không dùng nowrap cho headline trên mobile. “A point of view. A way of working.” không có ngắt dòng cứng; vẫn được wrap tự nhiên nếu thiếu chỗ.
+- Đoạn văn và mô tả dùng text-wrap: pretty để hạn chế dòng cuối quá ngắn. Một số subheading ngắn dùng text-wrap: balance để chia đều các dòng; giữ wrap tự nhiên theo chiều rộng. “A point of view. A way of working.” không có ngắt dòng cứng; vẫn được wrap tự nhiên nếu thiếu chỗ.
 
 ### Nguồn triển khai
 
