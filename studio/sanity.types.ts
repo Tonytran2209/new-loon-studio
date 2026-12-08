@@ -275,6 +275,14 @@ export type Service = {
   deliverables?: Array<string>
   startingPoint?: string
   cta?: Link
+  webPage?: {
+    headline?: string
+    faqs?: Array<{
+      question?: string
+      answer?: string
+      _key: string
+    }>
+  }
   order?: number
   seo?: Seo
 }
@@ -1164,6 +1172,14 @@ export type WebsiteContentQueryResult = Array<
       deliverables?: Array<string>
       startingPoint?: string
       cta?: Link
+      webPage?: {
+        headline?: string
+        faqs?: Array<{
+          question?: string
+          answer?: string
+          _key: string
+        }>
+      }
       order?: number
       seo: {
         _type: 'seo'
