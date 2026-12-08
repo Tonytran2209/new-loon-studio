@@ -3,6 +3,8 @@
 
 // ---- tweakables ----
 const compact=matchMedia('(max-width: 1024px)').matches||matchMedia('(pointer: coarse)').matches;
+const TARGET_CELLS = compact ? 1800 : 3600;
+const FRAME_INTERVAL = 1000 / 30 - 2; // Allow for display refresh timing jitter.
 let CELL = 12;              // fluid cell size (CSS px); blurred afterwards, so it never looks blocky
 const EMITTERS = 6;           // ambient sources that keep the fluid flowing
 const MOUSE_FORCE = 0.4;      // how hard the cursor pushes the fluid
@@ -23,9 +25,9 @@ const ctx = cv.getContext('2d');if(!ctx)return;const calm=host.classList.contain
 let img, W, H, nx, ny, SZ, u, v, u0, v0, p, div, dens, tmp, curl, su, sv;
 const IX = (i, j) => i + (nx + 2) * j;
 
-function resize() {
-  const bounds=host.getBoundingClientRect();W=Math.max(1,bounds.width);H=Math.max(1,bounds.height);
-  CELL=Math.max(compact?10:12,Math.sqrt(W*H/(compact?3600:14000)));
+function resize(bounds) {
+  W=Math.max(1,bounds.width);H=Math.max(1,bounds.height);
+  CELL=Math.max(compact?10:12,Math.sqrt(W*H/TARGET_CELLS));
   nx = Math.ceil(W / CELL); ny = Math.ceil(H / CELL); SZ = (nx + 2) * (ny + 2);
   cv.width = nx; cv.height = ny; img = ctx.createImageData(nx, ny);
   [u, v, u0, v0, p, div, dens, tmp, curl, su, sv] = Array.from({ length: 11 }, () => new Float32Array(SZ));
@@ -61,7 +63,7 @@ function project() {
     p[k] = 0;
   }
   setBnd(0, div); setBnd(0, p);
-  for (let it = 0; it < (compact?12:20); it++) {
+  for (let it = 0; it < (compact?8:12); it++) {
     for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
       const k = IX(i, j);
       p[k] = (div[k] + p[k - 1] + p[k + 1] + p[k - nx - 2] + p[k + nx + 2]) / 4;
@@ -91,7 +93,7 @@ function vorticity() {
 }
 function diffuse(b, x, x0, a) {
   x0.set(x);
-  for (let it = 0; it < (compact?4:6); it++) {
+  for (let it = 0; it < (compact?3:4); it++) {
     for (let j = 1; j <= ny; j++) for (let i = 1; i <= nx; i++) {
       const k = IX(i, j);
       x[k] = (x0[k] + a * (x[k - 1] + x[k + 1] + x[k - nx - 2] + x[k + nx + 2])) / (1 + 4 * a);
@@ -140,8 +142,8 @@ let mouse = null, prevMouse = null;
 let lastInput = -1e9;
 function input(e){const r=host.getBoundingClientRect();lastInput=clock/1000;return{x:(e.clientX-r.left+.06*W)/1.12,y:(e.clientY-r.top+.06*H)/1.12}}
 let touch=null;
-host.addEventListener('pointerdown',e=>{if(reduce||calm||e.pointerType!=='touch')return;touch={x:e.clientX,y:e.clientY};mouse=input(e);prevMouse={...mouse};splat(mouse.x,mouse.y,.12,-.12,.25,Math.min(65,W*.16))},{passive:true});
-host.addEventListener('pointermove',e=>{if(reduce||calm)return;if(e.pointerType==='touch'){if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;if(Math.abs(dy)>Math.abs(dx)*1.15&&Math.abs(dy)>8){touch=null;mouse=prevMouse=null;return}if(Math.hypot(dx,dy)<5)return}mouse=input(e)},{passive:true});
+host.addEventListener('pointerdown',e=>{if(!img||reduce||calm||e.pointerType!=='touch')return;touch={x:e.clientX,y:e.clientY};mouse=input(e);prevMouse={...mouse};splat(mouse.x,mouse.y,.12,-.12,.25,Math.min(65,W*.16))},{passive:true});
+host.addEventListener('pointermove',e=>{if(!img||reduce||calm)return;if(e.pointerType==='touch'){if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;if(Math.abs(dy)>Math.abs(dx)*1.15&&Math.abs(dy)>8){touch=null;mouse=prevMouse=null;return}if(Math.hypot(dx,dy)<5)return}mouse=input(e)},{passive:true});
 for(const event of ['pointerleave','pointerup','pointercancel'])host.addEventListener(event,()=>{touch=null;mouse=prevMouse=null},{passive:true});
 
 // ambient emitters: wander on slow lissajous paths, pushing dye along their direction of travel
@@ -165,7 +167,10 @@ function currents(time, idle) {
   }
 }
 function frame(ms) {
-  raf=0;if(compact&&last&&ms-last<32){raf=requestAnimationFrame(frame);return}if(!visible||document.hidden||document.documentElement.classList.contains('studio-modal-open')||reduce||(calm&&host.matches(':focus-within'))){last=0;return;}clock+=last?Math.min(ms-last,40):16.67;last=ms;const time=clock/1000;
+  raf=0;
+  if(!visible||document.hidden||document.documentElement.classList.contains('studio-modal-open')||reduce||(calm&&host.matches(':focus-within'))){last=0;return;}
+  if(last&&ms-last<FRAME_INTERVAL){raf=requestAnimationFrame(frame);return}
+  clock+=last?Math.min(ms-last,50):1000/30;last=ms;const time=clock/1000;
   // 0 while the user is interacting, eases to 1 once idle: ambient motion steps back when the cursor takes over
   const idle = reduce ? 0 : Math.min(1, Math.max(0, (time - lastInput - IDLE_DELAY) / 2));
   if (idle > 0) currents(time, idle);
@@ -223,7 +228,6 @@ function seed() {
     const x = W * (0.08 + 0.84 * Math.random()), y = H * (0.1 + 0.8 * Math.random()), a = Math.random() * 6.28;
     splat(x, y, Math.cos(a) * 0.6, Math.sin(a) * 0.6, 1.6, Math.min(W, H) * (0.14 + 0.08 * Math.random()));
   }
-  for (let i = 0; i < (compact?24:90); i++) step();
 }
 
 { // grain: one 160px noise tile, repeated
@@ -234,9 +238,23 @@ function seed() {
   grain.style.background = `url(${g.toDataURL()})`;
 }
 function sync(){cancelAnimationFrame(raf);raf=0;last=0;if(!img)return;if(reduce)render(0);else if(visible&&!document.hidden&&!document.documentElement.classList.contains('studio-modal-open')&&!(calm&&host.matches(':focus-within')))raf=requestAnimationFrame(frame)}
-let resizeTimer;function fit(){const r=host.getBoundingClientRect();if(img&&Math.abs(r.width-W)<2&&Math.abs(r.height-H)<2)return;resize();seed();render(0);sync()}
-new ResizeObserver(()=>{clearTimeout(resizeTimer);resizeTimer=setTimeout(fit,img?120:0)}).observe(host);
-new IntersectionObserver(entries=>{visible=entries[0].isIntersecting;sync()},{rootMargin:'80px'}).observe(host);
+function fit(){
+  if(!visible)return false;
+  const bounds=host.getBoundingClientRect();
+  if(img&&Math.abs(bounds.width-W)<2&&Math.abs(bounds.height-H)<2)return false;
+  resize(bounds);seed();render(0);return true;
+}
+let resizeTimer;
+new ResizeObserver(()=>{
+  clearTimeout(resizeTimer);
+  if(visible)resizeTimer=setTimeout(()=>{if(fit())sync()},120);
+}).observe(host);
+new IntersectionObserver(([entry])=>{
+  visible=entry.isIntersecting;
+  if(visible)fit();
+  else touch=mouse=prevMouse=null;
+  sync();
+}).observe(host);
 document.addEventListener('visibilitychange',sync);document.addEventListener('studio:modalchange',sync);motion.addEventListener('change',()=>{reduce=motion.matches;mouse=prevMouse=null;sync()});if(calm){host.addEventListener('focusin',sync);host.addEventListener('focusout',()=>queueMicrotask(sync))}
 
 
