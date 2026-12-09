@@ -98,7 +98,7 @@ Inter là font chính, phục vụ từ assets/fonts/fonts.css. Phân cấp dự
 
 - Mỗi trang một H1; H2 cho section, H3 cho component. Blog, bài viết, Work và About dùng chung .studio-page-title; H1 homepage giữ cấu hình hero riêng.
 - Root hiện là 16px !important; đây là hiện trạng của site, không phải khuyến nghị chặn cỡ chữ người dùng. Kiểm tra zoom 200% và dùng rem cho nội dung mới.
-- Đoạn văn và mô tả dùng text-wrap: pretty để hạn chế dòng cuối quá ngắn. Một số subheading ngắn dùng text-wrap: balance để chia đều các dòng; giữ wrap tự nhiên theo chiều rộng. “A point of view. A way of working.” không có ngắt dòng cứng; vẫn được wrap tự nhiên nếu thiếu chỗ.
+- Wrapper nội dung dùng 16px cố định theo rem; nhãn con CTA kế thừa cỡ chữ button. Đoạn văn và mô tả dùng text-wrap: pretty để hạn chế dòng cuối quá ngắn. Một số subheading ngắn dùng text-wrap: balance để chia đều các dòng; giữ wrap tự nhiên theo chiều rộng. “A point of view. A way of working.” không có ngắt dòng cứng; vẫn được wrap tự nhiên nếu thiếu chỗ.
 
 ### Nguồn triển khai
 
@@ -163,7 +163,7 @@ Phần lớn nội dung nằm trên nền trắng. Chỉ dùng surface khi cần
 - Khai báo kích thước hoặc aspect-ratio để giữ chỗ cho hình. Ảnh người dùng object-fit:cover; logo dùng contain, không crop.
 - Hover logo: nền radial xanh nhạt, logo translateY(-6px) scale(1.045), caption xuất hiện. Chỉ áp dụng fine pointer; reduced motion bỏ transform.
 - Leadership dùng ảnh tông ấm hiện tại từ Sanity, không thêm lớp duotone xanh cũ. Light-loop ở Our perspective; logo-fluid và vòng cát ở story.
-- Card có link thì vùng click rõ ràng. Không thêm chevron/hover lift vào card nguyên tắc không có action.
+- Mô tả Featured work hiển thị tối đa 2 dòng bằng CSS line-clamp; HTML giữ đủ nội dung. Card có link thì vùng click rõ ràng. Không thêm chevron/hover lift vào card nguyên tắc không có action.
 
 ### Nguồn triển khai
 
@@ -229,7 +229,7 @@ Hệ khoảng cách ưu tiên bội số 4px; token --studio-space hiện là 8p
 - Header, section và footer dùng cùng container/gutter, không thêm một lớp horizontal padding lồng nhau ngoài chủ đích component.
 - Một số section homepage cũ dùng wrapper 64px desktop / 48px mobile; section .studio-section dùng 80/64/48. Giữ phân biệt này khi tái sử dụng.
 - Dùng minmax(0,1fr), min-width:0, wrap; không dùng margin âm hoặc fixed width để chữa một viewport.
-- Khoảng trống trong card khác với lề trang. Card 32/24px không cộng thêm vào container của toàn section.
+- Explore more: gap giữa danh sách bài và điều hướng là 32px, không cộng margin controls. Khoảng trống trong card khác với lề trang. Card 32/24px không cộng thêm vào container của toàn section.
 
 ### Nguồn triển khai
 

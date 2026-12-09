@@ -20,7 +20,7 @@ Phần lớn nội dung nằm trên nền trắng. Chỉ dùng surface khi cần
 - Khai báo kích thước hoặc aspect-ratio để giữ chỗ cho hình. Ảnh người dùng object-fit:cover; logo dùng contain, không crop.
 - Hover logo: nền radial xanh nhạt, logo translateY(-6px) scale(1.045), caption xuất hiện. Chỉ áp dụng fine pointer; reduced motion bỏ transform.
 - Leadership dùng ảnh tông ấm hiện tại từ Sanity, không thêm lớp duotone xanh cũ. Light-loop ở Our perspective; logo-fluid và vòng cát ở story.
-- Card có link thì vùng click rõ ràng. Không thêm chevron/hover lift vào card nguyên tắc không có action.
+- Mô tả Featured work hiển thị tối đa 2 dòng bằng CSS line-clamp; HTML giữ đủ nội dung. Card có link thì vùng click rõ ràng. Không thêm chevron/hover lift vào card nguyên tắc không có action.
 
 ### Nguồn triển khai
 

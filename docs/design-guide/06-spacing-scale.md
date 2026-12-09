@@ -21,7 +21,7 @@ Hệ khoảng cách ưu tiên bội số 4px; token --studio-space hiện là 8p
 - Header, section và footer dùng cùng container/gutter, không thêm một lớp horizontal padding lồng nhau ngoài chủ đích component.
 - Một số section homepage cũ dùng wrapper 64px desktop / 48px mobile; section .studio-section dùng 80/64/48. Giữ phân biệt này khi tái sử dụng.
 - Dùng minmax(0,1fr), min-width:0, wrap; không dùng margin âm hoặc fixed width để chữa một viewport.
-- Khoảng trống trong card khác với lề trang. Card 32/24px không cộng thêm vào container của toàn section.
+- Explore more: gap giữa danh sách bài và điều hướng là 32px, không cộng margin controls. Khoảng trống trong card khác với lề trang. Card 32/24px không cộng thêm vào container của toàn section.
 
 ### Nguồn triển khai
 

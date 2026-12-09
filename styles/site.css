@@ -440,3 +440,10 @@ html.studio-modal-open .studio-web-service-art{display:none}
 }
 .studio-van-long .studio-article-body .studio-project-visual-action { margin: 12px 0 0; }
 .studio-van-long .studio-project-visual-action a { text-decoration: none; }
+
+/* Legacy layout wrappers must not scale inherited copy with viewport width. */
+.loonlab-content-wrapper{font-size:1rem}
+.loonlab-primary-cta>*,.loonlab-nav-cta>*,.loonlab-secondary-button>*,.loonlab-secondary-button-2>*{font-size:inherit;line-height:inherit}
+#insights .div-block-32142222376{row-gap:32px;justify-content:flex-start}
+#insights .studio-insights-controls{margin-top:0}
+#featured-work .studio-study p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
