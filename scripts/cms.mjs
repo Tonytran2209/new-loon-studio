@@ -144,3 +144,19 @@ export function renderArticle(homeHtml,post,siteUrl,allPosts=[],{type='blog'}={}
 }
 
 export function connectBlogNavigation(doc){for(const a of doc.querySelectorAll('.navbar-6 a,footer nav a'))if(a.getAttribute('href')==='#about'&&a.textContent.trim()==='About')a.setAttribute('href','/about');for(const a of doc.querySelectorAll('.navbar-6 a,footer nav a'))if(a.getAttribute('href')==='#insights'&&['Blog','Insights'].includes(a.textContent.trim()))a.setAttribute('href','/blog')}
+
+export function renderHomeWorkCovers(html) {
+  const dom = new JSDOM(html)
+  const covers = [
+    ['undp-van-long', 'van-long.svg', 62, 44],
+    ['elc', 'elc.png', 732, 240],
+    ['dfetech', 'dfetech.png', 800, 400],
+  ]
+  for (const [slug, file, width, height] of covers) {
+    const visual = dom.window.document.querySelector(`#featured-work a[href="/work/${slug}"] .studio-study-visual`)
+    if (!visual) continue
+    visual.classList.add('studio-brand-cover', 'studio-brand-cover-' + slug)
+    visual.innerHTML = `<img src="/assets/work-covers/${file}" alt="${escape(visual.closest('a').querySelector('h3').textContent)}" width="${width}" height="${height}" loading="lazy" decoding="async">`
+  }
+  return dom.serialize()
+}

@@ -2,7 +2,7 @@ import {readFile,writeFile,mkdir,cp,rm} from 'node:fs/promises'
 import path from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createClient} from '@sanity/client'
-import {renderHomepage,renderArticle} from './cms.mjs'
+import {renderHomepage,renderArticle,renderHomeWorkCovers} from './cms.mjs'
 import {renderBlog,renderWork} from './blog.mjs'
 import {renderAbout} from './about.mjs'
 import {renderDesignSystem} from './design-system.mjs'
@@ -41,7 +41,7 @@ const {html,posts}=renderHomepage(template,documents,{webServicePath:webService?
 const dist=path.join(root,'dist');await rm(dist,{recursive:true,force:true});await mkdir(dist,{recursive:true})
 // Explicit allowlist ensures Studio source, credentials and migration backups never enter the public build.
 for(const name of ['assets','styles','scripts','cdn.prod.website-files.com','cdnjs.cloudflare.com','d3e54v103j8qbb.cloudfront.net'])await cp(path.join(root,name),path.join(dist,name),{recursive:true,filter:source=>name!=='scripts'||source===path.join(root,'scripts')||source.endsWith('.js')})
-await writeFile(path.join(dist,'index.html'),seoHTML(html,'/',{...settings.seo,...home.seo}));await writeFile(path.join(dist,'loon-lab.html'),seoHTML(html,'/',{...settings.seo,...home.seo}))
+await writeFile(path.join(dist,'index.html'),seoHTML(renderHomeWorkCovers(html),'/',{...settings.seo,...home.seo}));await writeFile(path.join(dist,'loon-lab.html'),seoHTML(renderHomeWorkCovers(html),'/',{...settings.seo,...home.seo}))
 await mkdir(path.join(dist,'blog'),{recursive:true});await writeFile(path.join(dist,'blog/index.html'),seoHTML(renderBlog(html,posts,settings,siteUrl),'/blog',settings.blog?.seo||{}))
 await mkdir(path.join(dist,'work'),{recursive:true});await writeFile(path.join(dist,'work/index.html'),seoHTML(renderWork(html,workProjects,settings,siteUrl),'/work',settings.work?.seo||{}))
 await mkdir(path.join(dist,'about'),{recursive:true});await writeFile(path.join(dist,'about/index.html'),seoHTML(renderAbout(html,siteUrl,about),'/about',about.seo||{}))
