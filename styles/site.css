@@ -460,6 +460,6 @@ html.studio-modal-open .studio-web-service-art{display:none}
  background-image:url("/assets/work-covers/dfetech-texture.jpg");
 }
 #featured-work .studio-brand-cover img{
- width:62%;height:38%;object-fit:contain;transform:none;
+ width:62%;height:38%;object-fit:contain;transform:none;filter:brightness(0) invert(1);
 }
 #featured-work .studio-brand-cover-undp-van-long img{width:34%;height:34%}

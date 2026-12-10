@@ -74,7 +74,7 @@ if(featuredProjects.length){
     return `<a class="studio-study" href="/work/${escape(project.slug.current)}">
       ${src?`<div class="studio-study-visual"><img src="${escape(src)}" alt="${escape(project.coverImage.alt)}" width="1200" height="900" loading="lazy" decoding="async"></div>`:''}
       <div><h3>${escape(project.title)}</h3><p>${escape(summary)}</p></div>
-      <span class="studio-inline-link">View project</span>
+      <span class="studio-inline-link">Read more</span>
     </a>`
   }).join('')
 }else featuredSection.remove()
