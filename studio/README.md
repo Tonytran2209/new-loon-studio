@@ -13,6 +13,10 @@ npm run dev
 
 Import `Tonytran2209/new-loon-studio` as a separate Vercel project. Set Root Directory to `studio`, Framework Preset to Other, Build Command to `npm run build`, Output Directory to `dist`, Install Command to `npm ci`, and Node.js to 24.x. The local `vercel.json` enables SPA deep links.
 
+`studio/vercel.json` skips the CMS build when no tracked file under `studio/` has changed since this project's last successful deployment (`VERCEL_GIT_PREVIOUS_SHA`). Website-only changes do not rebuild the CMS; schema, Studio UI, dependencies, static assets and Studio build configuration do. Comparing against the last successful deployment also catches CMS changes in a multi-commit push or after a failed deployment. If the previous SHA is missing or unavailable in the shallow clone, the build proceeds rather than risking a stale CMS.
+
+This is Vercel's Ignored Build Step: exit 0 skips the build; a nonzero exit allows it. Skipped attempts can still appear as canceled deployments and count toward Vercel deployment quotas. This does not reset an existing deployment rate limit. The website configuration and Sanity publish webhook are unchanged.
+
 Project ID and dataset are public configuration in `sanity.config.ts`; no API token is needed to build this Studio. After deployment, add its exact HTTPS origin in Sanity Manage → API → CORS origins, with Allow credentials enabled. Sign in with an account that has access to the Sanity project.
 
 The Structure tool contains Trang chủ, Dịch vụ, Studio exploration, Bài viết, FAQ and Cài đặt chung. Homepage and settings use fixed document IDs; ordinary documents use Sanity-generated IDs. The website consumes published content during its build. See ../docs/SANITY-CMS.md for migration and publish/deploy-hook workflow.
