@@ -150,6 +150,7 @@ Phần lớn nội dung nằm trên nền trắng. Chỉ dùng surface khi cần
 | Component | Cấu trúc / hình ảnh | Quy tắc |
 | --- | --- | --- |
 | Service card | Ảnh 4:3; gap 20px; title 20px; mô tả 16px | CTA See more full-width, cùng baseline; chi tiết trong dialog |
+| Work cover | Ảnh vuông 1:1 trong Featured work và danh sách Work; logo mono trên nền texture | Ảnh hoàn chỉnh quản lý bằng coverImage trong Sanity; không ghi đè bằng logo local |
 | Exploration / editorial | Ảnh 4:3 desktop; exploration 16:10 mobile | Radius 10–12px; zoom nhẹ trong khung; không layout shift |
 | What guides us | Surface #F5F6F8; radius 10px; padding 32px / 24px | 3 cột desktop, 1 mobile; icon xanh 24px ở trên title; không shadow |
 | Our leadership | Ảnh 3:4 ở mọi breakpoint; object-fit cover | 2 cột desktop, 1 mobile; tôn trọng crop/hotspot Sanity |

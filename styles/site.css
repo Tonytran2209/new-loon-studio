@@ -448,18 +448,4 @@ html.studio-modal-open .studio-web-service-art{display:none}
 #insights .studio-insights-controls{margin-top:0}
 #featured-work .studio-study p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;overflow:hidden}
 
-#featured-work .studio-brand-cover{
- display:grid;place-items:center;aspect-ratio:1;position:relative;isolation:isolate;
- background-color:#062b30;background-size:cover;background-position:center;
- background-image:url("/assets/work-covers/van-long-texture.jpg");
-}
-#featured-work .studio-brand-cover-elc{
- background-image:url("/assets/work-covers/elc-texture.jpg");
-}
-#featured-work .studio-brand-cover-dfetech{
- background-image:url("/assets/work-covers/dfetech-texture.jpg");
-}
-#featured-work .studio-brand-cover img{
- width:62%;height:38%;object-fit:contain;transform:none;filter:brightness(0) invert(1);
-}
-#featured-work .studio-brand-cover-undp-van-long img{width:34%;height:34%}
+#featured-work .studio-study-visual,.studio-work .studio-blog-media{aspect-ratio:1}
