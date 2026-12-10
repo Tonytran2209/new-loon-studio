@@ -450,18 +450,14 @@ html.studio-modal-open .studio-web-service-art{display:none}
 
 #featured-work .studio-brand-cover{
  display:grid;place-items:center;aspect-ratio:1;position:relative;isolation:isolate;
- background-color:#062b30;
- background-image:radial-gradient(ellipse at 10% 0%,#44bfa45c,transparent 65%),linear-gradient(145deg,#164944,#031f24);
-}
-#featured-work .studio-brand-cover::before{
- content:"";position:absolute;inset:0;z-index:-1;opacity:.2;
- background:repeating-linear-gradient(125deg,#ffffff12 0 1px,transparent 1px 5px);
+ background-color:#062b30;background-size:cover;background-position:center;
+ background-image:url("/assets/work-covers/van-long-texture.jpg");
 }
 #featured-work .studio-brand-cover-elc{
- background-image:radial-gradient(ellipse at 0 0,#36c3f080,transparent 65%),linear-gradient(145deg,#123c64,#071526);
+ background-image:url("/assets/work-covers/elc-texture.jpg");
 }
 #featured-work .studio-brand-cover-dfetech{
- background-image:radial-gradient(ellipse at 95% 100%,#61b13255,transparent 60%),linear-gradient(145deg,#1f3637,#071b20);
+ background-image:url("/assets/work-covers/dfetech-texture.jpg");
 }
 #featured-work .studio-brand-cover img{
  width:62%;height:38%;object-fit:contain;transform:none;
