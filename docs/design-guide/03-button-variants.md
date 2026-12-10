@@ -10,6 +10,7 @@ Một hình dạng control xuyên suốt: chữ nhật bo 10px, cao 44px. Primar
 | Secondary · .studio-button.secondary | #F1F1F1; chữ #333; radius 10px; không shadow | Hover #E6E8ED; cùng chiều cao primary |
 | Secondary + chevron | .loonlab-secondary-button; icon box 20×20px | Chevron nằm sau nhãn; không thay bằng pill |
 | Icon overlay · .studio-study-plus | 44×44px; radius 10px; icon 20px; inset 16px | Nền trắng 95%; hover xanh; mobile inset 12px |
+| Menu toggle · .navbar_menu-button | 44×44px; icon toggle 28×18px | Đóng: track xám; mở: track xanh #146EF5 + nút tròn dịch phải; Webflow giữ aria-expanded |
 | Blog tools | 44px; Inter 14px, weight 400 | Selected #E7F0FF + xanh; sort không bold |
 | Inline link · .studio-inline-link | Xanh; underline offset 4px | Dùng trong văn bản, không giả button |
 | Disabled | opacity .55; cursor not-allowed | Dùng disabled native cho button, không chỉ style |
