@@ -325,7 +325,7 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
  .navbar_menu-button .w-icon-nav-menu svg{display:block;width:24px;height:24px}
  .studio-menu-divider{transform-origin:12px 8px;transition:transform .28s cubic-bezier(.22,.61,.36,1)}
  .navbar_menu-button.w--open .studio-menu-divider{transform:translateY(8px)}
- .navbar_main-container .navbar_menu-button:hover{background:transparent}
+ .navbar_main-container .navbar_menu-button:hover{background:transparent;color:var(--studio-blue)}
  .navbar_main-container .navbar_menu-button.w--open{background:transparent;color:var(--studio-blue)}
 }
 
