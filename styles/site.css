@@ -317,8 +317,8 @@ html.studio-modal-open .studio-liquid-title,html.studio-modal-open .studio-princ
  :root{--studio-page-gutter:20px}
  .navbar_content-wrapper{min-height:56px;align-items:center}
  .navbar-6[data-collapse="medium"] .navbar_menu-button{
-  display:flex;align-items:center;justify-content:center;width:var(--studio-button-height);height:var(--studio-button-height);
-  padding:0;border:0;border-radius:var(--studio-radius);background:transparent;box-shadow:none;color:#333;
+  display:flex;align-items:center;justify-content:center;flex:0 0 24px;width:24px;height:24px;min-width:0;min-height:0;
+  margin:0;padding:0;border:0;border-radius:0;background:transparent;box-shadow:none;color:#333;
  }
  .navbar_menu-button .w-icon-nav-menu{width:24px;height:24px;font-size:0;line-height:0}
  .navbar_menu-button .w-icon-nav-menu::before{content:none}
