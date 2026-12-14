@@ -22,11 +22,14 @@ const RAMP = [[222,226,251],[196,224,250],[120,226,242],[56,170,240],[22,104,236
 const LAVENDER = [200,188,246];   // tint that drifts through the light areas
 
 const ctx = cv.getContext('2d');if(!ctx)return;const calm=host.classList.contains('studio-contact');
-let img, W, H, nx, ny, SZ, u, v, u0, v0, p, div, dens, tmp, curl, su, sv;
+let img, W, H, nx, ny, SZ, u, v, u0, v0, p, div, dens, tmp, curl, su, sv, effectScale=1, mouseRadius=MOUSE_RADIUS;
 const IX = (i, j) => i + (nx + 2) * j;
 
 function resize(bounds) {
   W=Math.max(1,bounds.width);H=Math.max(1,bounds.height);
+  // Keep several liquid regions in view on small heroes instead of filling the frame with one splat.
+  effectScale=host.classList.contains('studio-hero-fluid')&&matchMedia('(max-width: 991px)').matches?Math.max(.55,Math.min(1,Math.sqrt(W*H/(1100*600)))):1;
+  mouseRadius=MOUSE_RADIUS*effectScale;
   CELL=Math.max(compact?10:12,Math.sqrt(W*H/TARGET_CELLS));
   nx = Math.ceil(W / CELL); ny = Math.ceil(H / CELL); SZ = (nx + 2) * (ny + 2);
   cv.width = nx; cv.height = ny; img = ctx.createImageData(nx, ny);
@@ -142,7 +145,7 @@ let mouse = null, prevMouse = null;
 let lastInput = -1e9;
 function input(e){const r=host.getBoundingClientRect();lastInput=clock/1000;return{x:(e.clientX-r.left+.06*W)/1.12,y:(e.clientY-r.top+.06*H)/1.12}}
 let touch=null;
-host.addEventListener('pointerdown',e=>{if(!img||reduce||calm||e.pointerType!=='touch')return;touch={x:e.clientX,y:e.clientY};mouse=input(e);prevMouse={...mouse};splat(mouse.x,mouse.y,.12,-.12,.25,Math.min(65,W*.16))},{passive:true});
+host.addEventListener('pointerdown',e=>{if(!img||reduce||calm||e.pointerType!=='touch')return;touch={x:e.clientX,y:e.clientY};mouse=input(e);prevMouse={...mouse};splat(mouse.x,mouse.y,.12,-.12,.25,Math.min(65,W*.16)*effectScale)},{passive:true});
 host.addEventListener('pointermove',e=>{if(!img||reduce||calm)return;if(e.pointerType==='touch'){if(!touch)return;const dx=e.clientX-touch.x,dy=e.clientY-touch.y;if(Math.abs(dy)>Math.abs(dx)*1.15&&Math.abs(dy)>8){touch=null;mouse=prevMouse=null;return}if(Math.hypot(dx,dy)<5)return}mouse=input(e)},{passive:true});
 for(const event of ['pointerleave','pointerup','pointercancel'])host.addEventListener(event,()=>{touch=null;mouse=prevMouse=null},{passive:true});
 
@@ -180,17 +183,17 @@ function frame(ms) {
     // emitter velocity in cells/frame; a small per-frame nudge settles the nearby liquid at roughly that speed
     // (a big nudge accumulates every frame and turns into chaotic jets)
     const k = 0.015 * (1 + idle) / (0.1 * 60 * CELL);
-    splat(x, y, (x2 - x) * k, (y2 - y) * k, 0.028, Math.min(130,Math.min(W,H)*.3));
+    splat(x, y, (x2 - x) * k, (y2 - y) * k, 0.028*effectScale, Math.min(130,Math.min(W,H)*.3)*effectScale);
   }
   if (mouse && prevMouse) {
     const dx = mouse.x - prevMouse.x, dy = mouse.y - prevMouse.y, sp = Math.hypot(dx, dy);
     if (sp > 0.5) {
       // splat along the segment so fast strokes stay continuous
-      const n = Math.min(8, Math.ceil(sp / (MOUSE_RADIUS * 0.5)));
+      const n = Math.min(8, Math.ceil(sp / (mouseRadius * 0.5)));
       const f = Math.min(1.6, sp / CELL * MOUSE_FORCE) / sp;
       for (let s = 1; s <= n; s++) {
         const x = prevMouse.x + dx * s / n, y = prevMouse.y + dy * s / n;
-        splat(x, y, dx * f, dy * f, Math.min(0.6, 0.1 + sp * 0.014) / n, MOUSE_RADIUS);
+        splat(x, y, dx * f, dy * f, Math.min(0.6, 0.1 + sp * 0.014) / n, mouseRadius);
       }
     }
   }
@@ -226,7 +229,7 @@ function render(time) {
 function seed() {
   for (let s = 0; s < SEEDS; s++) {
     const x = W * (0.08 + 0.84 * Math.random()), y = H * (0.1 + 0.8 * Math.random()), a = Math.random() * 6.28;
-    splat(x, y, Math.cos(a) * 0.6, Math.sin(a) * 0.6, 1.6, Math.min(W, H) * (0.14 + 0.08 * Math.random()));
+    splat(x, y, Math.cos(a) * 0.6, Math.sin(a) * 0.6, 1.6, Math.min(W, H) * (0.14 + 0.08 * Math.random()) * effectScale);
   }
 }
 
